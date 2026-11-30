@@ -103,7 +103,7 @@ header .de s{opacity:.6}
 header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 
 /* ============ HERO ============ */
-.hero{position:relative;height:max(720px,100svh);overflow:hidden;background:linear-gradient(180deg,#04050A 0%,#080B18 40%,#121733 62%,#2E1019 84%,#05060A 100%)}
+.hero{position:relative;min-height:max(760px,100svh);display:flex;overflow:hidden;background:linear-gradient(180deg,#04050A 0%,#080B18 40%,#121733 62%,#2E1019 84%,#05060A 100%)}
 .hero .cena{position:absolute;inset:0;width:100%;height:100%}
 .hero .pl{will-change:transform}
 .lua{position:absolute;right:13%;top:12%;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 42% 40%,#FBF7EE,#D9D1C2 72%);box-shadow:0 0 70px 20px rgba(237,231,218,.16),0 0 200px 70px rgba(237,231,218,.06)}
@@ -121,9 +121,9 @@ header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .nevoa.n1{bottom:40px;animation:nevoa 38s linear infinite alternate}
 .nevoa.n2{bottom:-60px;opacity:.8;animation:nevoa 52s linear infinite alternate-reverse}
 @keyframes nevoa{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
-.hero .conteudo{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:80px;padding-bottom:70px}
+.hero .conteudo{position:relative;z-index:5;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:108px;padding-bottom:80px}
 .hero .chamada{font-family:'Special Elite',monospace;color:var(--sangue);letter-spacing:.16em;font-size:14px;margin:0 0 16px}
-.hero h1{margin:0;font-size:clamp(84px,12.5vw,190px);text-shadow:0 10px 60px rgba(0,0,0,.7)}
+.hero h1{margin:0;font-size:clamp(84px,11.5vw,176px);text-shadow:0 10px 60px rgba(0,0,0,.7)}
 .hero h1 span{display:block}
 .hero h1 .ia{color:var(--sangue);font-size:.6em;letter-spacing:.16em;margin-top:.08em}
 .hero h1 .falha{animation:falha 8s infinite}
@@ -147,6 +147,54 @@ header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .num span{display:block;margin-top:10px;color:var(--nevoa);font-size:15px}
 .num.v b{color:var(--sangue)}
 .prova{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;padding:22px 24px 26px;border-top:1px solid var(--linha);color:var(--nevoa);font-size:14px;text-align:center}
+
+
+/* ============ CELULAR / NUVEM ============ */
+.selo-novo{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.45);color:#F4DDA8;font-size:14px;font-weight:600;text-decoration:none;transition:.2s}
+.selo-novo b{background:var(--ambar);color:#1a1205;font-size:11px;letter-spacing:.12em;padding:4px 8px;border-radius:999px}
+.selo-novo:hover{background:rgba(242,184,75,.18)}
+.nuvem{position:relative;padding:120px 0;overflow:hidden;background:radial-gradient(ellipse at 75% 50%,rgba(242,184,75,.10),rgba(242,184,75,0) 55%),#06070C}
+.nuvem .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:60px}
+.nuvem .txt{flex:1 1 460px;min-width:0}
+.nuvem .txt .rotulo{color:var(--ambar)}
+.nuvem h2 em{color:var(--ambar)}
+.nuvem .txt>p{color:#CFCADA;font-size:18px;max-width:520px;margin:22px 0 0}
+.jeitos{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;max-width:520px;border-top:1px solid var(--linha)}
+.jeitos li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linha)}
+.jeitos b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.03em;min-width:150px}
+.jeitos li.novo b{color:var(--ambar)}
+.jeitos span{color:var(--nevoa);font-size:15px}
+.nuvem .obs{margin-top:16px;font-size:14px;color:var(--nevoa)}
+.nuvem .obs b{color:var(--ambar)}
+.cel-area{flex:0 1 380px;display:flex;justify-content:center;position:relative}
+.cel-area::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,184,75,.18),rgba(242,184,75,0) 65%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.nuvenzinha{position:absolute;z-index:2;top:-18px;right:6px;width:92px;color:#C9D0E8;filter:drop-shadow(0 0 18px rgba(201,208,232,.35));animation:flutua 5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+.cel{position:relative;z-index:1;width:300px;height:610px;border-radius:46px;padding:12px;background:#0d0c11;box-shadow:0 0 0 2px #2a2732,0 40px 100px rgba(0,0,0,.7)}
+.cel .tela-cel{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#121019;display:flex;flex-direction:column}
+.cel .ilha{position:absolute;top:10px;left:50%;width:90px;height:24px;margin-left:-45px;border-radius:14px;background:#000;z-index:3}
+.cel .barra{padding:46px 18px 12px;border-bottom:1px solid #221f2b;font-size:13px;color:#a8a3b6;display:flex;align-items:center;gap:8px}
+.cel .barra i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.conversa{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.45}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.msg.on{opacity:1;transform:none}
+.msg.eu{align-self:flex-end;background:var(--lua);color:#141218;border-bottom-right-radius:4px;font-weight:600}
+.msg.ia{align-self:flex-start;background:#201d29;color:#DAD5E6;border-bottom-left-radius:4px}
+.passos{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.passos li{display:flex;gap:8px;align-items:center;color:#8f8a9e;transition:color .3s}
+.passos li::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid #4a4558;flex:0 0 14px;transition:.3s}
+.passos li.ok{color:#E6E1EF}
+.passos li.ok::before{background:var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1205' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat;border-color:var(--ambar)}
+.video-pronto{align-self:flex-start;width:82%;border-radius:14px;overflow:hidden;background:#000;position:relative;opacity:0;transform:scale(.92);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1.2)}
+.video-pronto.on{opacity:1;transform:none}
+.video-pronto img{width:100%;height:auto;display:block}
+.video-pronto span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);font-family:Anton,Impact,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.video-pronto .tri{position:absolute;left:50%;top:42%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(229,56,59,.92);display:flex;align-items:center;justify-content:center}
+.video-pronto .tri svg{width:16px;height:16px;margin-left:2px;color:#140405}
+.digitando{display:inline-flex;gap:4px}
+.digitando i{width:6px;height:6px;border-radius:50%;background:#8f8a9e;animation:pontos 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pontos{50%{opacity:.25}}
 
 /* ============ VÍDEO ============ */
 .secao{padding:120px 0}
@@ -290,14 +338,18 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
   .carimbo{position:static;display:inline-block;transform:rotate(-5deg);margin:0 0 14px;font-size:18px}
   header .lk,header .de{display:none}
   .marca b{font-size:17px}
-  .hero .conteudo{justify-content:flex-end;padding-bottom:80px}
+  .hero .conteudo{justify-content:flex-end;padding-top:96px;padding-bottom:80px}
   .hero h1{font-size:clamp(84px,25vw,130px)}
-  .lua{width:52px;height:52px;right:9%;top:11%}
+  .lua{width:48px;height:48px;right:7%;top:150px}
   .numeros .wrap{grid-template-columns:1fr}
   .num+.num{border-left:0;border-top:1px solid var(--linha)}
   .num{padding:28px 10px}
   .secao{padding:86px 0}
   .tv .botoes{display:none}
+  .nuvem{padding:86px 0}
+  .nuvem .wrap{gap:50px}
+  .jeitos b{min-width:120px;font-size:20px}
+  .cel{width:270px;height:560px}
   .vitrine{height:440vh}
   .rotulo-estilo{left:20px;right:20px;bottom:30px}
   .rotulo-estilo span{font-size:15px}
@@ -362,7 +414,7 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
   <div class="wrap">
     <a class="marca" href="#inicio"><img src="perfil-160.jpg" alt="" width="40" height="40"><b>Escolha do Medo</b></a>
     <nav aria-label="Seções">
-      <a class="lk" href="#video">Vídeo</a><a class="lk" href="#estilos">Estilos</a><a class="lk" href="#kit">O kit</a><a class="lk" href="#duvidas">Dúvidas</a>
+      <a class="lk" href="#celular">Celular</a><a class="lk" href="#video">Vídeo</a><a class="lk" href="#estilos">Estilos</a><a class="lk" href="#kit">O kit</a><a class="lk" href="#duvidas">Dúvidas</a>
       <span class="de">de <s>R$ 100</s> por <b>%%PRECO%%</b></span>
       <a class="btn" href="%%HOT%%" target="_blank" rel="noopener">Comprar</a>
     </nav>
@@ -376,6 +428,7 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
   %%HERO%%
   <div class="nevoa n1" aria-hidden="true"></div><div class="nevoa n2" aria-hidden="true"></div>
   <div class="wrap conteudo">
+    <a class="selo-novo" href="#celular"><b>NOVO</b>Agora dá pra fazer pelo celular</a>
     <p class="chamada">O CURSO <span class="so-pc">· DO CANAL ESCOLHA DO MEDO</span></p>
     <h1 class="anton"><span class="falha">Terror</span><span class="ia">com IA</span></h1>
     <p class="sub serif">do zero ao primeiro vídeo</p>
@@ -397,6 +450,38 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
     <div class="num v"><b class="anton">1 mês</b><span>foi o tempo que levou</span></div>
   </div>
   <div class="prova">%%REDES%%<span>Resultado real do @escolhadomedo. Não é mágica e não prometo resultado: é o método que eu uso toda semana.</span></div>
+</section>
+
+<!-- ======================= CELULAR / NUVEM ======================= -->
+<section class="nuvem" id="celular">
+  <div class="wrap">
+    <div class="txt">
+      <p class="rotulo revela">MÉTODO NOVO</p>
+      <h2 class="anton revela">Sem computador. <em>Até pelo celular.</em></h2>
+      <p class="revela">Eu criei um jeito de rodar o estúdio inteiro direto na nuvem do Claude. Você abre no celular, pede a história e acompanha o vídeo sendo feito, onde estiver. Não precisa de computador ligado nem de placa de vídeo.</p>
+      <ul class="jeitos revela">
+        <li class="novo"><b>Na nuvem</b><span>o estúdio roda no Claude, não na sua máquina</span></li>
+        <li class="novo"><b>No celular</b><span>pede, aprova o roteiro e recebe o vídeo pelo app</span></li>
+        <li><b>No computador</b><span>continua funcionando, se você preferir</span></li>
+      </ul>
+      <p class="obs revela"><b>Vale nos dois jeitos:</b> precisa da assinatura paga do Claude, que não está inclusa no curso.</p>
+    </div>
+    <div class="cel-area revela">
+      <svg class="nuvenzinha" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 36h32a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22 11 12.5 12.5 0 0 0 17 36z"/></svg>
+      <div class="cel" aria-label="Exemplo: pedindo um vídeo de terror pelo celular">
+        <div class="tela-cel"><i class="ilha"></i>
+          <div class="barra"><i></i>Estúdio na nuvem</div>
+          <div class="conversa" id="conversa">
+            <div class="msg eu" data-t="300">faz um vídeo de terror sobre a Pisadeira</div>
+            <div class="msg ia" data-t="1300">Roteiro pronto. Começando a produção:
+              <ul class="passos"><li>Roteiro aprovado</li><li>Cenário e personagens</li><li>Animação 2.5D</li><li>Voz e sons</li></ul>
+            </div>
+            <div class="video-pronto" data-t="5200"><img src="cel-pisadeira.webp" width="256" height="240" alt="Prévia do vídeo pronto: a Pisadeira" loading="lazy"><i class="tri">%%PLAY%%</i><span>A Pisadeira · pronto</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ======================= VÍDEO ======================= -->
@@ -462,7 +547,7 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
           <li>O estúdio montado passo a passo, com o kit de +500 peças</li>
           <li>Roteiro que prende nos primeiros segundos</li>
           <li>O vídeo inteiro: cenário, personagem, voz e som, em 2D, 2.5D ou 3D</li>
-          <li>No computador ou pela nuvem, até pelo celular</li>
+          <li><b>Novo:</b>&nbsp;dá pra fazer pela nuvem, até pelo celular</li>
           <li class="nao">Não inclui a assinatura do Claude (paga à parte)</li>
         </ul>
         <div class="aviso-papel" role="note">%%ALERTA%%<span><b>Importante:</b> precisa de assinatura paga do Claude (IA). Ela não está inclusa no produto e é paga à parte, direto pra Anthropic.</span></div>
@@ -660,6 +745,18 @@ requestAnimationFrame(quadro);
 var vid=$('vid'), tela=$('tela');
 $('play').addEventListener('click',function(){ vid.controls=true; vid.play(); });
 vid.addEventListener('play',function(){ tela.classList.add('tocando'); vid.controls=true; if(ac&&!mudo) setMudo(true); });
+
+
+/* ---------------- CELULAR: conversa animada ---------------- */
+var conv=$('conversa');
+if(conv){ var itens=[].slice.call(conv.querySelectorAll('[data-t]')), passos=[].slice.call(conv.querySelectorAll('.passos li')), rodou=false;
+  function mostrar(){ if(rodou) return; rodou=true;
+    if(reduz){ itens.forEach(function(i){ i.classList.add('on'); }); passos.forEach(function(p){ p.classList.add('ok'); }); return; }
+    itens.forEach(function(i){ setTimeout(function(){ i.classList.add('on'); },+i.dataset.t); });
+    passos.forEach(function(p,k){ setTimeout(function(){ p.classList.add('ok'); },2000+k*750); }); }
+  var io3=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ mostrar(); io3.disconnect(); } }); },{threshold:.45});
+  io3.observe(conv);
+}
 
 /* ---------------- REVELAR / CONTADORES ---------------- */
 var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('visto'); io.unobserve(e.target); }); },{threshold:.15});
