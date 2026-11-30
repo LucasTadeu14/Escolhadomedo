@@ -4,264 +4,354 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terror com IA: do zero ao primeiro vídeo · Escolha do Medo</title>
-<meta name="description" content="Configure uma vez e a IA faz seus vídeos de terror sozinha. Ambiente pronto + kit 2.5D com +500 itens. De R$ 100 por R$ 50.">
+<meta name="description" content="Você escreve a ideia e a IA monta a animação de terror com você: roteiro, cenário, personagem, voz e som. Em 2D, 2.5D ou 3D. Kit com +500 peças.">
 <meta property="og:title" content="Terror com IA: do zero ao primeiro vídeo">
-<meta property="og:description" content="Configure uma vez e a IA faz seus vídeos de terror sozinha. Ambiente pronto + kit 2.5D com +500 itens. De R$ 100 por R$ 50.">
+<meta property="og:description" content="O método do canal Escolha do Medo: +20 milhões de views e +80 mil seguidores em 1 mês.">
 <meta property="og:image" content="img/capa.jpg">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0B0A0E">
+<meta name="theme-color" content="#07080C">
 <link rel="icon" href="img/perfil.jpg">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&amp;family=Special+Elite&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap">
 <style>
-body{margin:0;background:#0B0A0E}
-a{color:#FF4545}a:hover{color:#FF7272}
-@keyframes relogio{0%,49%{opacity:1}50%,100%{opacity:.35}}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.pisca{animation:relogio 1s infinite steps(1)}
-.flutua{animation:flutua 6s infinite ease-in-out}
-@keyframes desliza{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.faixa{animation:desliza 60s linear infinite}
-.cta{transition:transform .15s ease,background .15s ease}
-.cta:hover{transform:translateY(-2px)}
-.cta-red:hover{background:#FF6464 !important}
-.cta-ghost:hover{border-color:#F2EEE3 !important;color:#F2EEE3 !important}
-.so-mob{display:none}
-@media (max-width: 720px){.so-desk{display:none !important}.so-mob{display:inline}}
-@media (prefers-reduced-motion: reduce){.pisca,.flutua,.faixa{animation:none}}
+:root{--noite:#07080C;--noite2:#0C0E15;--sangue:#E5383B;--brasa:#FF5A4E;--lua:#EDE7DA;--ambar:#F2B84B;--nevoa:#9A97A6;--linha:#1E1D26}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--noite);color:var(--lua);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600}
+.tipo{font-family:'Special Elite',monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.aba{background:transparent;color:#C9C4D6;border:1px solid #3E3848}
-.aba.on{background:#F2EEE3;color:#0B0A0E;border-color:#F2EEE3}
-figure[data-grupo]{display:flex}
-figure[hidden],span[hidden]{display:none !important}
+/* grão de filme por cima de tudo */
+.grao{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grao .6s steps(4) infinite}
+@keyframes grao{0%{background-position:0 0}25%{background-position:-37px 23px}50%{background-position:41px -19px}75%{background-position:-23px -43px}100%{background-position:0 0}}
+
+/* faixa de oferta */
+.faixa{display:block;background:var(--sangue);color:#120607;text-decoration:none;text-align:center;font-weight:700;font-size:14px;letter-spacing:.04em;padding:9px 16px;position:relative;z-index:20}
+.faixa s{opacity:.65}
+
+/* topo */
+header{position:absolute;left:0;right:0;top:38px;z-index:15}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:42px;height:42px;border-radius:50%;border:1px solid #3a2a30}
+.marca b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.05em;text-transform:uppercase}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a{text-decoration:none;color:#C9C4D6}
+nav a:hover{color:var(--lua)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:4px;background:var(--sangue);color:#120607;font-weight:700;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 0 0 rgba(229,56,59,0)}
+.btn svg{width:18px;height:18px}
+.btn:hover{background:var(--brasa);transform:translateY(-2px);box-shadow:0 10px 40px rgba(229,56,59,.35)}
+.btn.fantasma{background:transparent;color:var(--lua);border:1px solid #3E3848}
+.btn.fantasma:hover{border-color:var(--lua);box-shadow:none}
+.redes{display:flex;gap:8px}
+.redes a{width:44px;height:44px;border-radius:50%;border:1px solid #34303f;display:inline-flex;align-items:center;justify-content:center;color:#C9C4D6;transition:color .15s,border-color .15s}
+.redes a:hover{color:var(--lua);border-color:var(--lua)}
+.redes svg{width:20px;height:20px}
+
+/* HERO com lanterna */
+.hero{position:relative;min-height:max(760px,100svh);overflow:hidden;background:linear-gradient(180deg,#05060A 0%,#0A0C14 55%,#1E0D11 82%,#07080C 100%);cursor:crosshair}
+.ceu{position:absolute;inset:0}
+.lua{position:absolute;z-index:3;right:9%;top:16%;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FBF7EE,#D8D0C0 70%);box-shadow:0 0 60px 18px rgba(237,231,218,.18),0 0 180px 60px rgba(237,231,218,.07)}
+.horizonte{position:absolute;left:0;right:0;bottom:0;height:46%;background:radial-gradient(ellipse at 50% 100%,rgba(229,56,59,.28),rgba(229,56,59,0) 62%)}
+.criaturas{position:absolute;left:0;right:0;bottom:0;height:58%;display:flex;justify-content:center;align-items:flex-end;gap:0;filter:saturate(.9)}
+.criaturas img{height:100%;width:auto;aspect-ratio:1/1;object-fit:cover;flex:0 0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(0deg,transparent,#000 18%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(0deg,transparent,#000 18%);mask-composite:intersect;margin:0 -7%}
+.escuro{position:absolute;inset:0;background:radial-gradient(circle 210px at var(--x,60%) var(--y,70%),rgba(4,4,7,0) 0%,rgba(4,4,7,.35) 45%,rgba(4,4,7,.96) 100%);pointer-events:none}
+.olhos{position:absolute;display:flex;gap:14px;pointer-events:none;animation:piscar 6s infinite}
+.olhos i{width:9px;height:6px;border-radius:50%;background:#F2C14E;box-shadow:0 0 10px 3px rgba(242,193,78,.6)}
+@keyframes piscar{0%,46%,50%,100%{transform:scaleY(1);opacity:1}48%{transform:scaleY(.1)}70%,78%{opacity:0}}
+.hero .wrap{position:relative;z-index:5;padding-top:170px;padding-bottom:80px;pointer-events:none}
+.hero .wrap a,.hero .wrap .aviso{pointer-events:auto}
+.kicker{font-family:'Special Elite',monospace;color:var(--sangue);letter-spacing:.14em;font-size:15px;margin:0 0 18px}
+.kicker .relogio{animation:relogio 1s steps(1) infinite}
+@keyframes relogio{50%{opacity:.3}}
+h1{margin:0;font-size:clamp(96px,13.5vw,196px);text-shadow:0 0 40px rgba(0,0,0,.6)}
+h1 .linha2{display:block;color:var(--sangue);font-size:.62em;letter-spacing:.14em;margin-top:.06em}
+.pisca{animation:lampada 7s infinite}
+@keyframes lampada{0%,88%,92%,96%,100%{opacity:1}89%,93%{opacity:.25}90.5%{opacity:.8}}
+.sub{margin:18px 0 0;font-size:clamp(26px,3.2vw,40px);color:var(--lua)}
+.lead{max-width:560px;margin:18px 0 0;color:#C9C4D6;font-size:18px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.aviso{display:flex;gap:12px;align-items:flex-start;max-width:560px;margin-top:28px;padding:14px 16px;border:1px dashed var(--ambar);background:rgba(7,8,12,.75);color:#E9E2D2;font-size:15px;line-height:1.5}
+.aviso svg{flex:0 0 22px;width:22px;height:22px;color:var(--ambar);margin-top:1px}
+.aviso b{color:var(--ambar)}
+.dica{position:absolute;z-index:6;left:50%;bottom:26px;transform:translateX(-50%);font-family:'Special Elite',monospace;font-size:13px;letter-spacing:.12em;color:#6F6B7C;pointer-events:none}
+
+/* blocos */
+section{position:relative}
+.secao{padding:110px 0}
+.rotulo{font-family:'Special Elite',monospace;color:var(--sangue);letter-spacing:.14em;font-size:14px;margin:0 0 14px}
+h2{margin:0;font-size:clamp(48px,7vw,96px)}
+h2 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;color:var(--sangue)}
+.revela{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.revela.visto{opacity:1;transform:none}
+
+/* vídeo */
+.video{background:linear-gradient(180deg,var(--noite) 0%,#0B0C13 100%)}
+.video .wrap{max-width:1040px;text-align:center}
+.tela{position:relative;margin:40px auto 0}
+.tela::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(ellipse at 50% 60%,rgba(229,56,59,.22),rgba(229,56,59,0) 65%);z-index:0;pointer-events:none}
+.tela video{position:relative;z-index:1;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #26232f;display:block}
+.estilos{display:flex;justify-content:center;align-items:stretch;margin-top:48px;text-align:left}
+.estilos div{flex:1 1 0;padding:0 28px}
+.estilos div+div{border-left:1px solid var(--linha)}
+.estilos b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:52px;line-height:1}
+.estilos div:nth-child(2) b{color:var(--ambar)}
+.estilos span{display:block;margin-top:10px;color:var(--nevoa);font-size:15px}
+.mesmo{margin:34px 0 0;color:var(--ambar);font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase}
+
+/* números */
+.numeros .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.num{padding:46px 20px;text-align:center}
+.num+.num{border-left:1px solid var(--linha)}
+.num b{display:block;font-size:clamp(64px,8.5vw,120px);white-space:nowrap}
+.num span{display:block;margin-top:10px;color:var(--nevoa);font-size:16px}
+.num.vermelho b{color:var(--sangue)}
+.prova{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;padding:28px 24px 0;color:var(--nevoa);font-size:14px;text-align:center}
+
+/* rolo de filme */
+.filme{margin-top:90px;background:#030304;padding:22px 0;overflow:hidden;position:relative}
+.filme::before,.filme::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,#1d1b22 14px 30px);z-index:2}
+.filme::before{top:5px}.filme::after{bottom:5px}
+.rolo{display:flex;gap:10px;width:max-content;animation:rolar 70s linear infinite}
+.rolo img{width:190px;height:190px;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.8);transition:filter .3s}
+.rolo img:hover{filter:none}
+@keyframes rolar{to{transform:translateX(-50%)}}
+
+/* kit */
+.kit .topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.kit .topo p{max-width:420px;margin:0;color:#C9C4D6}
+.abas{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:46px;border-bottom:1px solid var(--linha)}
+.aba{background:none;border:none;color:var(--nevoa);font:inherit;font-weight:600;font-size:16px;padding:12px 0;min-height:44px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.aba:hover{color:var(--lua)}
+.aba.on{color:var(--lua);border-bottom-color:var(--sangue)}
+.desc{margin:18px 0 0;color:var(--nevoa);font-size:15px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,42vw),1fr));gap:12px;margin-top:26px}
+.galeria figure{margin:0;position:relative;overflow:hidden;background:#0d0d12}
+.galeria figure[hidden],.desc[hidden]{display:none}
+.galeria img{width:100%;aspect-ratio:var(--r);object-fit:cover;filter:grayscale(.85) brightness(.7);transform:scale(1.02);transition:filter .45s,transform .6s}
+.galeria figure:hover img,.galeria figure.aceso img{filter:none;transform:scale(1.07)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-family:'Special Elite',monospace;font-size:14px;color:var(--lua);background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+
+/* oferta */
+.oferta{background:radial-gradient(ellipse at 50% 100%,rgba(229,56,59,.25),rgba(229,56,59,0) 60%),var(--noite);text-align:center;overflow:hidden}
+.oferta h2{font-size:clamp(70px,12vw,170px)}
+.oferta h2 span{color:var(--sangue)}
+.cartaz{max-width:640px;margin:46px auto 0;text-align:left}
+.cartaz ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.cartaz li{padding:14px 0;border-bottom:1px solid var(--linha);display:flex;gap:14px;color:#D9D3E3}
+.cartaz li::before{content:"+";font-family:Anton,Impact,sans-serif;font-size:20px;line-height:1.3;color:var(--sangue);flex:0 0 auto}
+.cartaz li.nao{color:var(--nevoa)}
+.cartaz li.nao::before{content:"—";color:var(--nevoa)}
+.preco{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:34px}
+.preco .de{color:var(--nevoa);font-size:18px}
+.preco .de s{text-decoration-color:var(--sangue);text-decoration-thickness:3px}
+.preco .selo{display:inline-block;margin-left:10px;background:var(--sangue);color:#120607;font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 8px;vertical-align:3px}
+.preco .valor{display:block;font-size:clamp(64px,10vw,104px);line-height:1;margin-top:6px}
+.preco .btn{min-height:58px;font-size:18px;padding:16px 30px}
+.garantia{margin:22px 0 0;color:var(--nevoa);font-size:14px}
+
+/* dúvidas */
+.duvidas .wrap{max-width:860px}
+details{border-bottom:1px solid var(--linha)}
+details:first-of-type{border-top:1px solid var(--linha)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-weight:600;font-size:19px}
 summary::-webkit-details-marker{display:none}
-details .sinal::before{content:"+"}
-details[open] .sinal::before{content:"–"}
-html{scroll-behavior:smooth}
-</style>
+summary span::before{content:"+";font-family:Anton,Impact,sans-serif;color:var(--sangue);font-size:26px;line-height:1}
+details[open] summary span::before{content:"–"}
+details p{margin:0;padding:0 0 22px;color:var(--nevoa);max-width:720px}
 
+footer{border-top:1px solid var(--linha);padding:30px 0;color:var(--nevoa);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+
+@media (max-width:760px){
+  nav .so-pc{display:none}
+  header{top:56px}
+  .hero .wrap{padding-top:150px}
+  .lua{width:56px;height:56px;right:7%;top:13%}
+  .criaturas{height:40%}
+  .estilos{flex-direction:column;gap:22px}
+  .estilos div{padding:0}
+  .estilos div+div{border-left:none;border-top:1px solid var(--linha);padding-top:22px}
+  .numeros .wrap{grid-template-columns:1fr}
+  .num+.num{border-left:none;border-top:1px solid var(--linha)}
+  .num{padding:30px 10px}
+  .secao{padding:80px 0}
+  .dica{display:none}
+  .preco .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.revela{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div class="grao" aria-hidden="true"></div>
 
+<a class="faixa" href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener">OFERTA DE LANÇAMENTO: de <s>R$ 100</s> por R$ 57,89 · 42% OFF →</a>
 
-<div style="width: 100%; background: #0B0A0E; color: #F2EEE3; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow: hidden">
+<header>
+  <div class="wrap">
+    <a class="marca" href="#topo"><img src="img/perfil.jpg" alt=""><b>Escolha do Medo</b></a>
+    <nav aria-label="Seções">
+      <a class="so-pc" href="#video">Vídeo</a>
+      <a class="so-pc" href="#kit">O kit</a>
+      <a class="so-pc" href="#duvidas">Dúvidas</a>
+      <a class="btn" href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener">Comprar</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- OFERTA TOPO -->
-  <a href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener" style="display: block; width: 100%; background: #FF4545; color: #0B0A0E; text-decoration: none; text-align: center; padding: 10px 16px; box-sizing: border-box; font-weight: 700; font-size: 15px">OFERTA DE LANÇAMENTO: de <s>R$ 100</s> por <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 17px">R$ 57,89</span> · 42% OFF · Garantir agora →</a>
-
-  <!-- NAV -->
-  <header style="width: 100%; border-bottom: 1px solid #1F1C26; background: #0B0A0E">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-      <a href="#topo" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F2EEE3">
-        <img src="img/perfil.jpg" alt="Foto de perfil do Escolha do Medo: um vulto preto sorrindo com olhos brancos" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1px solid #3A2A30">
-        <span style="display: flex; flex-direction: column; line-height: 1.15">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.02em">Escolha do Medo</span>
-          <span style="font-size: 13px; color: #A9A3B8">@escolhadomedo</span>
-        </span>
-      </a>
-      <nav aria-label="Seções" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 15px">
-        <a href="#video" class="so-desk" style="color: #C9C4D6; text-decoration: none">Vídeo</a>
-        <a href="#como" class="so-desk" style="color: #C9C4D6; text-decoration: none">O curso</a>
-        <a href="#kit" class="so-desk" style="color: #C9C4D6; text-decoration: none">O kit</a>
-        <a href="#duvidas" class="so-desk" style="color: #C9C4D6; text-decoration: none">Dúvidas</a>
-        <span class="so-desk" style="display: inline-flex; gap: 8px"><a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" aria-label="Instagram @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" aria-label="TikTok @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" aria-label="YouTube Escolha do Medo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></span>
-        <a href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener" class="cta cta-red" style="background: #FF4545; color: #0B0A0E; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 8px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center"><span><span class="so-desk">De <s style="opacity: 0.7">R$ 100</s> por </span><span class="so-mob">Comprar</span><span class="so-desk">R$ 57,89</span></span></a>
-      </nav>
+<main id="topo">
+<section class="hero" id="hero">
+  <div class="ceu" aria-hidden="true"><canvas id="estrelas"></canvas></div>
+  <div class="lua" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="criaturas" aria-hidden="true"><img src="img/c_vulto_alto.jpg" alt="" style="--i:0"><img src="img/c_curupira.jpg" alt="" style="--i:1"><img src="img/c_mulher_branco.jpg" alt="" style="--i:2"><img src="img/c_mula_sem_cabeca.jpg" alt="" style="--i:3"><img src="img/c_visitante_3h.jpg" alt="" style="--i:4"><img src="img/c_boitata.jpg" alt="" style="--i:5"><img src="img/c_iara.jpg" alt="" style="--i:6"><img src="img/c_lobisomem.jpg" alt="" style="--i:7"><img src="img/c_matinta_pereira.jpg" alt="" style="--i:8"></div>
+  <div class="escuro" id="escuro" aria-hidden="true"></div>
+  <div class="olhos" aria-hidden="true" style="left:6%;bottom:9%"><i></i><i></i></div>
+  <div class="olhos" aria-hidden="true" style="right:18%;top:66%;animation-delay:2.4s;gap:10px"><i></i><i></i></div>
+  <div class="wrap">
+    <p class="kicker">O CURSO · <span class="relogio">03:00</span></p>
+    <h1 class="anton"><span class="pisca">Terror</span><span class="linha2">com IA</span></h1>
+    <p class="sub serif">do zero ao primeiro vídeo</p>
+    <p class="lead">Você escreve a ideia e a IA monta a animação com você: roteiro, cenário, personagem, voz e som. Sem desenhar, sem programar e sem aparecer.</p>
+    <div class="acoes">
+      <a class="btn" href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener">Quero entrar por R$ 57,89 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn fantasma" href="#video">Assistir o vídeo</a>
     </div>
-  </header>
+    <div class="aviso" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="currentColor"/></svg><span><b>Precisa de assinatura paga do Claude (IA).</b> Ela não está inclusa e é paga à parte, direto pra Anthropic. Sem ela, o estúdio não funciona.</span></div>
+  </div>
+  <p class="dica" aria-hidden="true">[ mexa a lanterna ]</p>
+</section>
 
-  <!-- HERO -->
-  <section id="topo" style="position: relative; width: 100%; background: radial-gradient(ellipse at 75% 35%, #1E1824 0%, #0B0A0E 60%)">
-    <div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-        <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; color: #FF4545; letter-spacing: 0.08em">TERROR COM IA · <span class="pisca">02:00</span></p>
-        <h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.01em">Configure uma vez. <span style="color: #FF4545">A&nbsp;IA faz seus vídeos de terror</span> sozinha.</h1>
-        <p style="margin: 0; font-size: 19px; color: #C9C4D6; max-width: 600px">Você escreve a ideia e a IA monta a animação com você: roteiro, cenário, personagem, voz e som. Em 2D, 2.5D ou 3D, no computador ou pela nuvem, até pelo celular.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px">
-          <a href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener" class="cta cta-red" style="background: #FF4545; color: #0B0A0E; font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px 28px; border-radius: 10px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">
-            Quero o ambiente + kit
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="#video" class="cta cta-ghost" style="border: 1px solid #3E3848; color: #C9C4D6; font-weight: 600; font-size: 17px; text-decoration: none; padding: 16px 24px; border-radius: 10px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Assistir o vídeo</a>
-        </div>
-        <div role="note" style="display: flex; gap: 14px; align-items: flex-start; background: rgba(242,193,78,0.10); border: 1px solid #F2C14E; border-radius: 12px; padding: 16px 18px; text-align: left; color: #F2EEE3; font-size: 16px; line-height: 1.5; max-width: 600px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 26px; margin-top: 2px"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="#F2C14E"/></svg><span><strong style="color: #F2C14E">Importante: precisa de assinatura paga do Claude (IA).</strong> Ela não está inclusa no produto e é paga à parte, direto pra Anthropic. Sem ela, o ambiente não funciona.</span></div>
-      </div>
-      <div style="flex: 1 1 340px; display: flex; justify-content: center">
-        <img class="flutua" src="img/capa.jpg" alt="Capa do curso: TERROR COM IA, do zero ao primeiro vídeo. Animação 2.5D, sem aparecer, sem programar. Ao fundo, a silhueta de uma criatura com olho brilhando dentro de uma casa." style="width: 100%; max-width: 440px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; border: 1px solid #2A2433; box-shadow: 0 30px 80px rgba(0,0,0,0.65)">
-      </div>
+<section class="video secao" id="video">
+  <div class="wrap">
+    <p class="rotulo revela">ASSISTA ANTES DE COMPRAR</p>
+    <h2 class="anton revela">Feito por <em>uma pessoa só</em></h2>
+    <div class="tela revela"><video src="video/video-venda.mp4" poster="video/video-capa.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="estilos revela">
+      <div><b>2D</b><span>Desenho chapado, simples e direto.</span></div>
+      <div><b>2.5D</b><span>Camadas com profundidade e câmera passeando. Cara de filme.</span></div>
+      <div><b>3D</b><span>Cenário inteiro em volta, a história pelos olhos do personagem.</span></div>
     </div>
-  </section>
+    <p class="mesmo revela">O mesmo estúdio faz os três · no computador ou pela nuvem, até no celular</p>
+  </div>
+</section>
 
-  <!-- VÍDEO -->
-  <section id="video" style="width: 100%; border-top: 1px solid #1F1C26">
-    <div style="max-width: 1000px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px; align-items: center; text-align: center">
-      <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 15px; color: #FF4545; letter-spacing: 0.08em">ASSISTA ANTES DE COMPRAR</p>
-      <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1">Esse vídeo foi feito por uma pessoa só.</h2>
-      <video src="video/video-venda.mp4" poster="video/video-capa.jpg" controls playsinline preload="metadata" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid #2A2433; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,0.6); display: block"></video>
-      <div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; text-align: left">
-        <div style="background: #141219; border: 1px solid #262130; border-radius: 12px; padding: 18px 20px"><span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px">2D</span><p style="margin: 4px 0 0; font-size: 15px; color: #A9A3B8">Desenho chapado, simples e direto.</p></div>
-        <div style="background: #141219; border: 1px solid #262130; border-radius: 12px; padding: 18px 20px"><span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px; color: #FF4545">2.5D</span><p style="margin: 4px 0 0; font-size: 15px; color: #A9A3B8">Camadas com profundidade e câmera passeando. Cara de filme.</p></div>
-        <div style="background: #141219; border: 1px solid #262130; border-radius: 12px; padding: 18px 20px"><span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 26px">3D</span><p style="margin: 4px 0 0; font-size: 15px; color: #A9A3B8">Cenário inteiro em volta, a história pelos olhos do personagem.</p></div>
+<section class="numeros" aria-label="Resultados do perfil">
+  <div class="wrap revela">
+    <div class="num"><b class="anton" data-conta="20" data-pre="+" data-pos=" mi">+20 mi</b><span>de visualizações</span></div>
+    <div class="num"><b class="anton" data-conta="80" data-pre="+" data-pos=" mil">+80 mil</b><span>seguidores</span></div>
+    <div class="num vermelho"><b class="anton">1 mês</b><span>foi o tempo que levou</span></div>
+  </div>
+  <div class="prova"><div class="redes"><a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" aria-label="Instagram @escolhadomedo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" aria-label="TikTok @escolhadomedo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" aria-label="YouTube Escolha do Medo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div><span>Resultado real do @escolhadomedo. Não é mágica e não prometo resultado: é o método que eu uso toda semana.</span></div>
+  <div class="filme" aria-hidden="true"><div class="rolo"><img src="img/c_vulto_alto.jpg" alt="" loading="lazy"><img src="img/s_porao.jpg" alt="" loading="lazy"><img src="img/c_curupira.jpg" alt="" loading="lazy"><img src="img/o_espelho_vulto.jpg" alt="" loading="lazy"><img src="img/c_mulher_branco.jpg" alt="" loading="lazy"><img src="img/s_corredor_hospital.jpg" alt="" loading="lazy"><img src="img/c_mula_sem_cabeca.jpg" alt="" loading="lazy"><img src="img/p_menino_vela.jpg" alt="" loading="lazy"><img src="img/c_visitante_3h.jpg" alt="" loading="lazy"><img src="img/s_igreja.jpg" alt="" loading="lazy"><img src="img/c_boitata.jpg" alt="" loading="lazy"><img src="img/o_boneca_velha.jpg" alt="" loading="lazy"><img src="img/c_iara.jpg" alt="" loading="lazy"><img src="img/s_vagao_trem.jpg" alt="" loading="lazy"><img src="img/c_lobisomem.jpg" alt="" loading="lazy"><img src="img/p_close_pavor.jpg" alt="" loading="lazy"><img src="img/c_vulto_alto.jpg" alt="" loading="lazy"><img src="img/s_porao.jpg" alt="" loading="lazy"><img src="img/c_curupira.jpg" alt="" loading="lazy"><img src="img/o_espelho_vulto.jpg" alt="" loading="lazy"><img src="img/c_mulher_branco.jpg" alt="" loading="lazy"><img src="img/s_corredor_hospital.jpg" alt="" loading="lazy"><img src="img/c_mula_sem_cabeca.jpg" alt="" loading="lazy"><img src="img/p_menino_vela.jpg" alt="" loading="lazy"><img src="img/c_visitante_3h.jpg" alt="" loading="lazy"><img src="img/s_igreja.jpg" alt="" loading="lazy"><img src="img/c_boitata.jpg" alt="" loading="lazy"><img src="img/o_boneca_velha.jpg" alt="" loading="lazy"><img src="img/c_iara.jpg" alt="" loading="lazy"><img src="img/s_vagao_trem.jpg" alt="" loading="lazy"><img src="img/c_lobisomem.jpg" alt="" loading="lazy"><img src="img/p_close_pavor.jpg" alt="" loading="lazy"></div></div>
+</section>
+
+<section class="kit secao" id="kit">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <p class="rotulo revela">O QUE VOCÊ LEVA</p>
+        <h2 class="anton revela">+500 peças <em>prontas</em></h2>
       </div>
-      <p style="margin: 0; font-size: 15px; color: #8C8699">O mesmo estúdio faz os três. É só pedir o estilo.</p>
+      <p class="revela">O kit que eu uso nos meus vídeos: lendas, criaturas, cenários, personagens e objetos, todos originais e no mesmo estilo. A IA monta as cenas com eles.</p>
     </div>
-  </section>
+    <div class="abas" role="tablist" aria-label="Categorias do kit"><button type="button" role="tab" class="aba on" data-aba="lendas" aria-selected="true">Lendas brasileiras</button><button type="button" role="tab" class="aba" data-aba="criaturas" aria-selected="false">Criaturas</button><button type="button" role="tab" class="aba" data-aba="cenarios" aria-selected="false">Cenários</button><button type="button" role="tab" class="aba" data-aba="pessoas" aria-selected="false">Personagens</button><button type="button" role="tab" class="aba" data-aba="objetos" aria-selected="false">Objetos</button></div>
+    <p class="desc" data-desc="lendas">Curupira, Saci, Mula sem cabeça, Boitatá, Iara, Matinta Pereira, Pisadeira, Corpo-seco, Caipora, Mapinguari e muitas outras.</p><p class="desc" data-desc="criaturas" hidden>Vultos, aparições e coisas escondidas, com olhos que brilham no escuro.</p><p class="desc" data-desc="cenarios" hidden>Lugares prontos e iluminados, já no formato vertical.</p><p class="desc" data-desc="pessoas" hidden>Gente comum do Brasil, com poses, expressões e closes.</p><p class="desc" data-desc="objetos" hidden>O que acende, o que toca, o que range e o que não devia estar ali.</p>
+    <div class="galeria"><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_curupira.jpg" alt="Curupira, peça do kit" loading="lazy"><figcaption>Curupira</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_mula_sem_cabeca.jpg" alt="Mula sem cabeça, peça do kit" loading="lazy"><figcaption>Mula sem cabeça</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_boitata.jpg" alt="Boitatá, peça do kit" loading="lazy"><figcaption>Boitatá</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_iara.jpg" alt="Iara, peça do kit" loading="lazy"><figcaption>Iara</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_matinta_pereira.jpg" alt="Matinta Pereira, peça do kit" loading="lazy"><figcaption>Matinta Pereira</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_pisadeira.jpg" alt="Pisadeira, peça do kit" loading="lazy"><figcaption>Pisadeira</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_corpo_seco.jpg" alt="Corpo-seco, peça do kit" loading="lazy"><figcaption>Corpo-seco</figcaption></figure><figure data-grupo="lendas" style="--r:1 / 1"><img src="img/c_lobisomem.jpg" alt="Lobisomem, peça do kit" loading="lazy"><figcaption>Lobisomem</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_vulto_alto.jpg" alt="Vulto alto, peça do kit" loading="lazy"><figcaption>Vulto alto</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_mulher_branco.jpg" alt="Mulher de branco, peça do kit" loading="lazy"><figcaption>Mulher de branco</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_olhos_mato.jpg" alt="Olhos no mato, peça do kit" loading="lazy"><figcaption>Olhos no mato</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_visitante_3h.jpg" alt="Visitante das 3h, peça do kit" loading="lazy"><figcaption>Visitante das 3h</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_cachorro_grande.jpg" alt="Cachorro grande, peça do kit" loading="lazy"><figcaption>Cachorro grande</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_gigante_neblina.jpg" alt="Gigante na neblina, peça do kit" loading="lazy"><figcaption>Gigante na neblina</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_crianca_olhando.jpg" alt="Criança olhando, peça do kit" loading="lazy"><figcaption>Criança olhando</figcaption></figure><figure data-grupo="criaturas" hidden style="--r:1 / 1"><img src="img/c_embaixo_cama.jpg" alt="Embaixo da cama, peça do kit" loading="lazy"><figcaption>Embaixo da cama</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_quarto_roca.jpg" alt="Quarto da roça, peça do kit" loading="lazy"><figcaption>Quarto da roça</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_porao.jpg" alt="Porão, peça do kit" loading="lazy"><figcaption>Porão</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_corredor_casa.jpg" alt="Corredor de casa, peça do kit" loading="lazy"><figcaption>Corredor de casa</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_sala_aula.jpg" alt="Sala de aula, peça do kit" loading="lazy"><figcaption>Sala de aula</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_corredor_escola.jpg" alt="Corredor da escola, peça do kit" loading="lazy"><figcaption>Corredor da escola</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_corredor_hospital.jpg" alt="Corredor de hospital, peça do kit" loading="lazy"><figcaption>Corredor de hospital</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_igreja.jpg" alt="Igreja, peça do kit" loading="lazy"><figcaption>Igreja</figcaption></figure><figure data-grupo="cenarios" hidden style="--r:9 / 15"><img src="img/s_vagao_trem.jpg" alt="Vagão de trem, peça do kit" loading="lazy"><figcaption>Vagão de trem</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_menino_vela.jpg" alt="Menino com vela, peça do kit" loading="lazy"><figcaption>Menino com vela</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_benzedeira.jpg" alt="Benzedeira, peça do kit" loading="lazy"><figcaption>Benzedeira</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_correndo.jpg" alt="Correndo em pânico, peça do kit" loading="lazy"><figcaption>Correndo em pânico</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_policial.jpg" alt="Policial com lanterna, peça do kit" loading="lazy"><figcaption>Policial com lanterna</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_duo_avo_neto.jpg" alt="Avó e neto, peça do kit" loading="lazy"><figcaption>Avó e neto</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_noiva_velha.jpg" alt="Noiva velha, peça do kit" loading="lazy"><figcaption>Noiva velha</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_close_pavor.jpg" alt="Close: pavor, peça do kit" loading="lazy"><figcaption>Close: pavor</figcaption></figure><figure data-grupo="pessoas" hidden style="--r:1 / 1"><img src="img/p_close_grito.jpg" alt="Close: grito, peça do kit" loading="lazy"><figcaption>Close: grito</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_lampiao.jpg" alt="Lampião, peça do kit" loading="lazy"><figcaption>Lampião</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_tv_chiado.jpg" alt="TV chiando, peça do kit" loading="lazy"><figcaption>TV chiando</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_espelho_vulto.jpg" alt="Espelho com vulto, peça do kit" loading="lazy"><figcaption>Espelho com vulto</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_boneca_velha.jpg" alt="Boneca de pano, peça do kit" loading="lazy"><figcaption>Boneca de pano</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_cadeira_balanco.jpg" alt="Cadeira de balanço, peça do kit" loading="lazy"><figcaption>Cadeira de balanço</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_porta_luz.jpg" alt="Porta entreaberta, peça do kit" loading="lazy"><figcaption>Porta entreaberta</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_caixa_musica.jpg" alt="Caixa de música, peça do kit" loading="lazy"><figcaption>Caixa de música</figcaption></figure><figure data-grupo="objetos" hidden style="--r:1 / 1"><img src="img/o_foto_riscada.jpg" alt="Foto riscada, peça do kit" loading="lazy"><figcaption>Foto riscada</figcaption></figure></div>
+  </div>
+</section>
 
-  <!-- NÚMEROS -->
-  <section aria-label="Resultados do perfil" style="width: 100%; border-top: 1px solid #1F1C26; border-bottom: 1px solid #1F1C26; background: #0F0D13">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
-      <div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-        <div style="display: flex; flex-direction: column; gap: 4px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 68px); line-height: 1; white-space: nowrap; color: #F2EEE3">+20 mi</span>
-          <span style="font-size: 17px; color: #B9BEDB">de visualizações</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 4px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 68px); line-height: 1; white-space: nowrap; color: #F2EEE3">+80 mil</span>
-          <span style="font-size: 17px; color: #B9BEDB">seguidores</span>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 4px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 68px); line-height: 1; white-space: nowrap; color: #FF4545">1 mês</span>
-          <span style="font-size: 17px; color: #B9BEDB">foi o tempo que levou</span>
-        </div>
+<section class="oferta secao" id="comprar">
+  <div class="wrap">
+    <p class="rotulo revela">TERROR COM IA</p>
+    <h2 class="anton revela">Começa <span>agora</span></h2>
+    <div class="cartaz revela">
+      <ul>
+        <li>O estúdio montado passo a passo, com o kit de +500 peças</li>
+        <li>Roteiro que prende nos primeiros segundos</li>
+        <li>O vídeo inteiro: cenário, personagem, voz e som, em 2D, 2.5D ou 3D</li>
+        <li>Como postar em cada rede, ler os números e gastar menos por vídeo</li>
+        <li class="nao">Não inclui a assinatura do Claude (paga à parte)</li>
+      </ul>
+      <div class="aviso" role="note" style="max-width:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="currentColor"/></svg><span><b>Importante: precisa de assinatura paga do Claude (IA).</b> Ela não está inclusa no produto e é paga à parte, direto pra Anthropic.</span></div>
+      <div class="preco">
+        <div><span class="de">de <s>R$ 100</s> por</span><span class="selo">42% OFF</span><b class="valor anton">R$ 57,89</b></div>
+        <a class="btn" href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener">Quero entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center"><span style="font-size: 15px; color: #B9BEDB">Confere lá:</span><a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" aria-label="Instagram @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" aria-label="TikTok @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" aria-label="YouTube Escolha do Medo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div>
-      <p style="margin: 0; font-size: 14px; color: #8C8699; max-width: 640px">Resultado real do @escolhadomedo. Não é mágica e não prometo resultado: é o método que eu uso toda semana.</p>
+      <p class="garantia">Pagamento seguro pela Hotmart · 7 dias de garantia: não curtiu, devolvemos o valor.</p>
     </div>
-  </section>
+  </div>
+</section>
 
+<section class="duvidas secao" id="duvidas">
+  <div class="wrap">
+    <h2 class="anton revela" style="margin-bottom:34px">Dúvidas</h2>
+    <details open><summary>Preciso pagar alguma assinatura?<span aria-hidden="true"></span></summary><p>Sim. Você precisa de uma assinatura paga do Claude, a IA que produz os vídeos. Ela não está inclusa nos R$ 57,89 e é contratada à parte, direto no site do Claude. Os programas que ela usa para animar, narrar e montar o vídeo são gratuitos.</p></details><details><summary>Preciso saber programar?<span aria-hidden="true"></span></summary><p>Não. A IA escreve e roda tudo. Você monta o estúdio uma vez seguindo o passo a passo e depois conversa com ela em português.</p></details><details><summary>Preciso de um computador bom?<span aria-hidden="true"></span></summary><p>Não. Dá pra fazer no computador ou direto na nuvem do Claude, sem computador nenhum, até pelo celular.</p></details><details><summary>Como recebo o acesso?<span aria-hidden="true"></span></summary><p>A compra é feita pela Hotmart. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.</p></details>
+  </div>
+</section>
+</main>
 
-  <!-- FAIXA DE CRIATURAS -->
-  <section aria-hidden="true" style="width: 100%; border-bottom: 1px solid #1F1C26; overflow: hidden">
-    <div class="faixa" style="display: flex; gap: 0; width: max-content">
-      <img src="img/c_vulto_alto.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_curupira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_mulher_branco.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_mula_sem_cabeca.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_visitante_3h.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_boitata.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_iara.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_lobisomem.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_olhos_mato.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_matinta_pereira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_gigante_neblina.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_pisadeira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_vulto_alto.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_curupira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_mulher_branco.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_mula_sem_cabeca.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_visitante_3h.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_boitata.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_iara.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_lobisomem.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_olhos_mato.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_matinta_pereira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_gigante_neblina.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block"><img src="img/c_pisadeira.jpg" alt="" loading="lazy" style="width: 180px; height: 180px; object-fit: cover; display: block">
-    </div>
-  </section>
-
-  <!-- O CURSO -->
-  <section id="como" style="width: 100%">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
-      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-        <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 15px; color: #FF4545; letter-spacing: 0.08em">O QUE TEM NO CURSO</p>
-        <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08">Da ideia ao dinheiro, em 5 partes</h2>
-      </div>
-      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-        <li style="background: #141219; border: 1px solid #262130; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #FF4545">1</span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Seu estúdio</h3>
-          <p style="margin: 0; color: #A9A3B8; font-size: 16px">Você monta o estúdio passo a passo, com o kit que eu uso pronto pra você.</p>
-        </li>
-        <li style="background: #141219; border: 1px solid #262130; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #FF4545">2</span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Roteiro</h3>
-          <p style="margin: 0; color: #A9A3B8; font-size: 16px">Como escrever um roteiro que prende a pessoa nos primeiros segundos.</p>
-        </li>
-        <li style="background: #141219; border: 1px solid #262130; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #FF4545">3</span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Produção</h3>
-          <p style="margin: 0; color: #A9A3B8; font-size: 16px">O vídeo inteiro: cenário, personagem, voz e som.</p>
-        </li>
-        <li style="background: #141219; border: 1px solid #262130; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #FF4545">4</span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Postagem e números</h3>
-          <p style="margin: 0; color: #A9A3B8; font-size: 16px">Como postar em cada rede e ler os números pra melhorar o próximo vídeo.</p>
-        </li>
-        <li style="background: #141219; border: 1px solid #262130; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #FF4545">5</span>
-          <h3 style="margin: 0; font-size: 20px; font-weight: 700">Dinheiro</h3>
-          <p style="margin: 0; color: #A9A3B8; font-size: 16px">Como cada rede paga e como gastar menos pra fazer cada vídeo.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- KIT -->
-  <section id="kit" style="width: 100%; background: #0F0D13; border-top: 1px solid #1F1C26; border-bottom: 1px solid #1F1C26">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
-      <div style="display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: flex-end; justify-content: space-between">
-        <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-          <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 15px; color: #FF4545; letter-spacing: 0.08em">O QUE VOCÊ LEVA</p>
-          <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.04">Kit 2.5D com <span style="color: #FF4545; white-space: nowrap">+500 itens</span></h2>
-          <p style="margin: 0; font-size: 18px; color: #C9C4D6; max-width: 640px">Peças prontas, todas no mesmo estilo e originais. A IA monta as cenas com elas.</p>
-        </div>
-        <div style="flex: 1 1 300px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-          <div style="display: flex; flex-direction: column"><span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">+20</span><span style="font-size: 14px; color: #A9A3B8">lendas brasileiras</span></div>
-          <div style="display: flex; flex-direction: column"><span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">+500</span><span style="font-size: 14px; color: #A9A3B8">peças no total</span></div>
-        </div>
-      </div>
-
-      <div role="tablist" aria-label="Categorias do kit" style="display: flex; flex-wrap: wrap; gap: 10px">
-        <button type="button" role="tab" class="aba on" data-aba="lendas" aria-selected="true" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ">Lendas brasileiras</button><button type="button" role="tab" class="aba" data-aba="criaturas" aria-selected="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ">Criaturas</button><button type="button" role="tab" class="aba" data-aba="cenarios" aria-selected="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ">Cenários</button><button type="button" role="tab" class="aba" data-aba="pessoas" aria-selected="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ">Personagens</button><button type="button" role="tab" class="aba" data-aba="objetos" aria-selected="false" style="min-height: 44px; padding: 10px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; ">Objetos</button>
-      </div>
-      <p style="margin: -16px 0 0; font-size: 16px; color: #A9A3B8"><span data-desc="lendas">Curupira, Saci, Mula sem cabeça, Boitatá, Iara, Matinta Pereira, Pisadeira, Corpo-seco, Caipora, Mapinguari, Cabeça de Cuia e muitas outras.</span><span data-desc="criaturas" hidden>Vultos, aparições e coisas escondidas, com olhos que brilham e contorno de luz pra aparecer até no escuro.</span><span data-desc="cenarios" hidden>Lugares prontos e iluminados, já no formato vertical: casa da roça, porão, escola, hospital, igreja, trem, prédio, hotel abandonado e muito mais.</span><span data-desc="pessoas" hidden>Gente comum do Brasil: da roça, da cidade, da escola, do turno da noite. Com poses, expressões e closes.</span><span data-desc="objetos" hidden>Os objetos que contam a história: o que acende, o que toca, o que range e o que não devia estar ali.</span></p>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 42vw), 1fr)); gap: 14px">
-        <figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_curupira.jpg" alt="Curupira, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Curupira</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_mula_sem_cabeca.jpg" alt="Mula sem cabeça, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Mula sem cabeça</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_boitata.jpg" alt="Boitatá, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Boitatá</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_iara.jpg" alt="Iara, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Iara</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_matinta_pereira.jpg" alt="Matinta Pereira, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Matinta Pereira</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_pisadeira.jpg" alt="Pisadeira, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Pisadeira</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_corpo_seco.jpg" alt="Corpo-seco, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Corpo-seco</figcaption></figure><figure data-grupo="lendas" style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_lobisomem.jpg" alt="Lobisomem, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Lobisomem</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_vulto_alto.jpg" alt="Vulto alto, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Vulto alto</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_mulher_branco.jpg" alt="Mulher de branco, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Mulher de branco</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_olhos_mato.jpg" alt="Olhos no mato, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Olhos no mato</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_visitante_3h.jpg" alt="Visitante das 3h, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Visitante das 3h</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_cachorro_grande.jpg" alt="Cachorro grande, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Cachorro grande</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_gigante_neblina.jpg" alt="Gigante na neblina, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Gigante na neblina</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_crianca_olhando.jpg" alt="Criança olhando, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Criança olhando</figcaption></figure><figure data-grupo="criaturas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/c_embaixo_cama.jpg" alt="Embaixo da cama, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Embaixo da cama</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_quarto_roca.jpg" alt="Quarto da roça, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Quarto da roça</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_porao.jpg" alt="Porão, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Porão</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_corredor_casa.jpg" alt="Corredor de casa, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Corredor de casa</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_sala_aula.jpg" alt="Sala de aula, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Sala de aula</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_corredor_escola.jpg" alt="Corredor da escola, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Corredor da escola</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_corredor_hospital.jpg" alt="Corredor de hospital, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Corredor de hospital</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_igreja.jpg" alt="Igreja, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Igreja</figcaption></figure><figure data-grupo="cenarios" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/s_vagao_trem.jpg" alt="Vagão de trem, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 9 / 15; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Vagão de trem</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_menino_vela.jpg" alt="Menino com vela, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Menino com vela</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_benzedeira.jpg" alt="Benzedeira, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Benzedeira</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_correndo.jpg" alt="Correndo em pânico, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Correndo em pânico</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_policial.jpg" alt="Policial com lanterna, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Policial com lanterna</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_duo_avo_neto.jpg" alt="Avó e neto, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Avó e neto</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_noiva_velha.jpg" alt="Noiva velha, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Noiva velha</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_close_pavor.jpg" alt="Close: pavor, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Close: pavor</figcaption></figure><figure data-grupo="pessoas" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/p_close_grito.jpg" alt="Close: grito, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Close: grito</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_lampiao.jpg" alt="Lampião, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Lampião</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_tv_chiado.jpg" alt="TV chiando, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">TV chiando</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_espelho_vulto.jpg" alt="Espelho com vulto, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Espelho com vulto</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_boneca_velha.jpg" alt="Boneca de pano, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Boneca de pano</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_cadeira_balanco.jpg" alt="Cadeira de balanço, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Cadeira de balanço</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_porta_luz.jpg" alt="Porta entreaberta, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Porta entreaberta</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_caixa_musica.jpg" alt="Caixa de música, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Caixa de música</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_foto_riscada.jpg" alt="Foto riscada, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Foto riscada</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_radio.jpg" alt="Rádio antigo, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Rádio antigo</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_relogio.jpg" alt="Relógio de parede, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Relógio de parede</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_rede.jpg" alt="Rede, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Rede</figcaption></figure><figure data-grupo="objetos" hidden style="margin: 0; background: #141219; border: 1px solid #262130; border-radius: 14px; overflow: hidden; flex-direction: column"><img src="img/o_interfone.jpg" alt="Interfone, peça do kit 2.5D" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"><figcaption style="padding: 10px 14px; font-size: 14px; font-weight: 600; color: #C9C4D6">Interfone</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- OFERTA -->
-  <section id="comprar" style="width: 100%; background: radial-gradient(ellipse at 50% 0%, #2A1218 0%, #0B0A0E 65%); border-top: 1px solid #1F1C26">
-    <div style="max-width: 780px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
-      <img src="img/perfil.jpg" alt="" aria-hidden="true" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid #3A2A30">
-      <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05">Terror com IA: do zero ao primeiro vídeo</h2>
-      <div style="width: 100%; background: #141219; border: 1px solid #3A2E3E; border-radius: 16px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; text-align: left">
-        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; color: #C9C4D6">
-          <li style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 3px"><path d="M5 12l5 5 9-10"/></svg><span><strong style="color: #F2EEE3">5 módulos:</strong> estúdio, roteiro, produção, postagem e dinheiro</span></li>
-          <li style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 3px"><path d="M5 12l5 5 9-10"/></svg><span><strong style="color: #F2EEE3">Kit com +500 itens</strong> que eu uso nos meus vídeos</span></li>
-          <li style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 3px"><path d="M5 12l5 5 9-10"/></svg><span>2D, 2.5D e 3D no mesmo estúdio</span></li>
-          <li style="display: flex; gap: 12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF4545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 3px"><path d="M5 12l5 5 9-10"/></svg><span>No computador ou na nuvem, até pelo celular</span></li>
-          <li style="display: flex; gap: 12px; color: #A9A3B8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C8699" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 22px; margin-top: 3px"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Não inclui a assinatura do Claude (paga à parte)</span></li>
-        </ul>
-        <div role="note" style="display: flex; gap: 14px; align-items: flex-start; background: rgba(242,193,78,0.10); border: 1px solid #F2C14E; border-radius: 12px; padding: 16px 18px; text-align: left; color: #F2EEE3; font-size: 16px; line-height: 1.5"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 26px; margin-top: 2px"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="#F2C14E"/></svg><span><strong style="color: #F2C14E">Importante: precisa de assinatura paga do Claude (IA).</strong> Ela não está inclusa no produto e é paga à parte, direto pra Anthropic. Sem ela, o ambiente não funciona.</span></div>
-        <div style="border-top: 1px solid #262130; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-          <div style="display: flex; flex-direction: column; gap: 6px">
-            <span style="align-self: flex-start; background: #FF4545; color: #0B0A0E; font-weight: 800; font-size: 13px; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px">42% OFF · LANÇAMENTO</span>
-            <span style="font-size: 18px; color: #8C8699">de <s>R$ 100</s> por</span>
-            <span style="font-family: Poppins, sans-serif; font-weight: 800; font-size: 64px; line-height: 1; color: #F2EEE3">R$ 57,89</span>
-            <span style="font-size: 14px; color: #8C8699">pagamento único, pela Hotmart</span>
-          </div>
-          <a href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A" target="_blank" rel="noopener" class="cta cta-red" style="background: #FF4545; color: #0B0A0E; font-weight: 700; font-size: 18px; text-decoration: none; padding: 18px 30px; border-radius: 10px; min-height: 56px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">
-            Quero por R$ 57,89
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-      <p style="margin: 0; display: flex; gap: 10px; align-items: center; font-size: 15px; color: #A9A3B8">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A9A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 20px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg>
-        7 dias de garantia pela Hotmart: não curtiu, devolvemos o valor.
-      </p>
-    </div>
-  </section>
-
-  <!-- DÚVIDAS -->
-  <section id="duvidas" style="width: 100%; background: #0F0D13; border-top: 1px solid #1F1C26">
-    <div style="max-width: 860px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 32px">
-      <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08">Dúvidas</h2>
-      <div style="display: flex; flex-direction: column; border-top: 1px solid #262130">
-        <details open style="border-bottom: 1px solid #262130"><summary style="list-style: none; cursor: pointer; padding: 22px 0; font-weight: 600; font-size: 19px; color: #F2EEE3; display: flex; justify-content: space-between; gap: 16px"><span>Preciso pagar alguma assinatura?</span><span class="sinal" aria-hidden="true" style="font-family: Poppins, sans-serif; font-weight: 700; color: #FF4545; font-size: 24px; line-height: 1"></span></summary><p style="margin: 0; padding: 0 0 22px; color: #A9A3B8; max-width: 720px">Sim. Você precisa de uma assinatura paga do Claude, a IA que produz os vídeos. Ela não está inclusa nos R$ 57,89 e é contratada à parte, direto no site do Claude. Os programas que ela usa para animar, narrar e montar o vídeo são gratuitos.</p></details><details style="border-bottom: 1px solid #262130"><summary style="list-style: none; cursor: pointer; padding: 22px 0; font-weight: 600; font-size: 19px; color: #F2EEE3; display: flex; justify-content: space-between; gap: 16px"><span>Preciso saber programar?</span><span class="sinal" aria-hidden="true" style="font-family: Poppins, sans-serif; font-weight: 700; color: #FF4545; font-size: 24px; line-height: 1"></span></summary><p style="margin: 0; padding: 0 0 22px; color: #A9A3B8; max-width: 720px">Não. A IA escreve e roda tudo. Você monta o estúdio uma vez seguindo o passo a passo e depois conversa com ela em português.</p></details><details style="border-bottom: 1px solid #262130"><summary style="list-style: none; cursor: pointer; padding: 22px 0; font-weight: 600; font-size: 19px; color: #F2EEE3; display: flex; justify-content: space-between; gap: 16px"><span>Preciso de um computador bom?</span><span class="sinal" aria-hidden="true" style="font-family: Poppins, sans-serif; font-weight: 700; color: #FF4545; font-size: 24px; line-height: 1"></span></summary><p style="margin: 0; padding: 0 0 22px; color: #A9A3B8; max-width: 720px">Não. Dá pra fazer no computador ou direto na nuvem do Claude, sem computador nenhum, até pelo celular.</p></details><details style="border-bottom: 1px solid #262130"><summary style="list-style: none; cursor: pointer; padding: 22px 0; font-weight: 600; font-size: 19px; color: #F2EEE3; display: flex; justify-content: space-between; gap: 16px"><span>Como recebo o acesso?</span><span class="sinal" aria-hidden="true" style="font-family: Poppins, sans-serif; font-weight: 700; color: #FF4545; font-size: 24px; line-height: 1"></span></summary><p style="margin: 0; padding: 0 0 22px; color: #A9A3B8; max-width: 720px">A compra é feita pela Hotmart. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- RODAPÉ -->
-  <footer style="width: 100%; border-top: 1px solid #1F1C26; background: #08070A">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; color: #8C8699">
-      <span style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">Escolha do Medo · @escolhadomedo <span style="display: inline-flex; gap: 8px"><a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" aria-label="Instagram @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" aria-label="TikTok @escolhadomedo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" aria-label="YouTube Escolha do Medo" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3E3848; color: #C9C4D6; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></span></span>
-      <span>Pagamento seguro pela Hotmart</span>
-    </div>
-  </footer>
-
-</div>
+<footer>
+  <div class="wrap">
+    <span>Escolha do Medo · @escolhadomedo</span>
+    <div class="redes"><a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" aria-label="Instagram @escolhadomedo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" aria-label="TikTok @escolhadomedo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg></a><a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" aria-label="YouTube Escolha do Medo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a></div>
+    <span>Pagamento seguro pela Hotmart</span>
+  </div>
+</footer>
 
 <script>
-document.querySelectorAll('.aba').forEach(function(b){b.addEventListener('click',function(){
-var k=b.dataset.aba;
-document.querySelectorAll('.aba').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-document.querySelectorAll('[data-grupo]').forEach(function(f){f.hidden=f.dataset.grupo!==k});
-document.querySelectorAll('[data-desc]').forEach(function(d){d.hidden=d.dataset.desc!==k});
-})});
+(function(){
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // estrelas
+  var c = document.getElementById('estrelas'), hero = document.getElementById('hero');
+  var ctx = c.getContext('2d'), est = [];
+  function tam(){ c.width = hero.clientWidth; c.height = hero.clientHeight; c.style.width='100%'; c.style.height='100%';
+    est = []; var n = Math.round(c.width * c.height / 9000);
+    for (var i=0;i<n;i++) est.push({x:Math.random()*c.width, y:Math.random()*c.height*0.7, r:Math.random()*1.2+0.2, f:Math.random()*6}); }
+  tam(); window.addEventListener('resize', tam);
+  function ceu(t){ ctx.clearRect(0,0,c.width,c.height);
+    for (var i=0;i<est.length;i++){ var s=est[i]; var a = reduz ? .6 : .35 + .65*Math.abs(Math.sin(t/1400 + s.f));
+      ctx.globalAlpha=a; ctx.fillStyle='#EDE7DA'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.283); ctx.fill(); }
+    if(!reduz) requestAnimationFrame(ceu); }
+  requestAnimationFrame(ceu);
+
+  // lanterna: segue o mouse; sem mouse, passeia sozinha
+  var esc = document.getElementById('escuro'), mexeu = false, alvo = {x:.6,y:.72}, atual = {x:.6,y:.72};
+  hero.addEventListener('pointermove', function(e){ var r = hero.getBoundingClientRect();
+    if (e.pointerType === 'mouse') { mexeu = true; alvo.x = (e.clientX - r.left)/r.width; alvo.y = (e.clientY - r.top)/r.height; } });
+  hero.addEventListener('pointerleave', function(){ mexeu = false; });
+  function lanterna(t){
+    if (!mexeu) { alvo.x = .5 + .38*Math.sin(t/2300); alvo.y = .74 + .1*Math.sin(t/1700); }
+    atual.x += (alvo.x - atual.x)*.12; atual.y += (alvo.y - atual.y)*.12;
+    var tremor = reduz ? 0 : (Math.random()-.5)*.004;
+    esc.style.setProperty('--x', ((atual.x+tremor)*100)+'%'); esc.style.setProperty('--y', ((atual.y+tremor)*100)+'%');
+    if(!reduz) requestAnimationFrame(lanterna); }
+  requestAnimationFrame(lanterna);
+
+  // aparecer ao rolar + contadores
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('visto');
+    e.target.querySelectorAll('[data-conta]').forEach(conta); io.unobserve(e.target); }); }, {threshold:.2});
+  document.querySelectorAll('.revela').forEach(function(el){ io.observe(el); });
+  function conta(el){ if (reduz) return; var fim=+el.dataset.conta, ini=performance.now();
+    (function passo(t){ var p=Math.min(1,(t-ini)/1400), v=Math.round(fim*(1-Math.pow(1-p,3)));
+      el.textContent = el.dataset.pre + v + el.dataset.pos; if(p<1) requestAnimationFrame(passo); })(ini); }
+
+  // abas do kit
+  document.querySelectorAll('.aba').forEach(function(b){ b.addEventListener('click', function(){ var k=b.dataset.aba;
+    document.querySelectorAll('.aba').forEach(function(x){ var on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
+    document.querySelectorAll('[data-grupo]').forEach(function(f){ f.hidden=f.dataset.grupo!==k; });
+    document.querySelectorAll('[data-desc]').forEach(function(d){ d.hidden=d.dataset.desc!==k; }); }); });
+
+  // no celular, as peças acendem quando passam pelo meio da tela
+  if (!window.matchMedia('(hover: hover)').matches) {
+    var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('aceso', e.isIntersecting); }); }, {rootMargin:'-35% 0px -35% 0px'});
+    document.querySelectorAll('.galeria figure').forEach(function(f){ io2.observe(f); });
+  }
+})();
 </script>
 </body>
 </html>
