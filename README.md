@@ -1,8 +1,9 @@
 # Escolha do Medo · Terror com IA
 
-Página de vendas do produto **Terror com IA: do zero ao primeiro vídeo**.
+Página de vendas do curso **Terror com IA: do zero ao primeiro vídeo**.
 
-- `index.html`: a página inteira (HTML, CSS e um pouco de JS para as abas do kit).
-- `img/`: capa, foto de perfil e as peças do kit 2.5D mostradas na galeria.
+- `index.html`: a página inteira (abertura interativa, cenário em vetor, vitrine 2D → 2.5D → 3D, mural do kit e ingresso).
+- `kit-*.webp`: fileiras do kit no tamanho original. `video-venda.mp4`: o vídeo de venda.
+- `fonte/`: os scripts que geram a página (só para editar; o site não precisa deles).
 
-Para publicar na Vercel: importe este repositório e clique em Deploy (não precisa de build).
+Publicar na Vercel: importe este repositório e clique em Deploy (não precisa de build).
