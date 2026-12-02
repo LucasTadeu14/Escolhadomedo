@@ -169,6 +169,15 @@ header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .jeitos b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.03em;min-width:150px}
 .jeitos li.novo b{color:var(--ambar)}
 .jeitos span{color:var(--nevoa);font-size:15px}
+.caminhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px;max-width:560px}
+.caminho{position:relative;padding:20px 18px 18px;border:1px solid var(--linha);background:#0B0C12;display:flex;flex-direction:column;gap:6px}
+.caminho small{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.16em;color:var(--nevoa)}
+.caminho b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;line-height:1.05;letter-spacing:.02em}
+.caminho span{color:var(--nevoa);font-size:14.5px;line-height:1.5}
+.caminho.destaque{border:1px solid var(--ambar);background:linear-gradient(180deg,rgba(242,184,75,.12),rgba(242,184,75,.03));box-shadow:0 0 40px rgba(242,184,75,.12)}
+.caminho.destaque b{color:var(--ambar)}
+.caminho.destaque span{color:#D9D3E3}
+.tag-novo{position:absolute;top:-11px;right:14px;background:var(--ambar);color:#1a1205;font-weight:800;font-size:11px;letter-spacing:.14em;padding:4px 9px;border-radius:999px;font-family:Inter,sans-serif}
 .nuvem .obs{margin-top:16px;font-size:14px;color:var(--nevoa)}
 .nuvem .obs b{color:var(--ambar)}
 .cel-area{flex:0 1 380px;display:flex;justify-content:center;position:relative}
@@ -376,7 +385,7 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
   .lados>div{padding:22px 0 6px}
   .lados>div+div{padding-left:0;border-left:0;border-top:1px solid var(--linha)}
   .nuvem .wrap{gap:50px}
-  .jeitos b{min-width:120px;font-size:20px}
+  .caminhos{grid-template-columns:1fr}
   .cel{width:270px;height:560px}
   .vitrine{height:300vh}
   .rotulo-estilo{left:20px;right:20px;bottom:30px}
@@ -487,13 +496,12 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
     <div class="txt">
       <p class="rotulo revela">MÉTODO NOVO</p>
       <h2 class="anton revela">Sem computador. <em>Até pelo celular.</em></h2>
-      <p class="revela">O estúdio roda direto na nuvem do Claude. Você pede a história pelo celular e acompanha o vídeo sendo feito, onde estiver.</p>
-      <ul class="jeitos revela">
-        <li class="novo"><b>Na nuvem</b><span>o estúdio roda no Claude, não na sua máquina</span></li>
-        <li class="novo"><b>No celular</b><span>pede, aprova o roteiro e recebe o vídeo pelo app</span></li>
-        <li><b>No computador</b><span>continua funcionando, se você preferir</span></li>
-      </ul>
-      <p class="obs revela"><b>Vale nos dois jeitos:</b> precisa da assinatura paga do Claude, que não está inclusa no curso.</p>
+      <p class="revela">Agora existem dois caminhos pra produzir os vídeos. O novo dispensa o computador: dá pra fazer tudo pelo celular.</p>
+      <div class="caminhos revela">
+        <div class="caminho destaque"><span class="tag-novo">NOVO</span><small>CAMINHO 1</small><b>Pelo celular</b><span>O estúdio roda na nuvem do Claude. Você pede a história, aprova o roteiro e recebe o vídeo pelo app, onde estiver. Sem computador.</span></div>
+        <div class="caminho"><small>CAMINHO 2</small><b>No computador</b><span>O estúdio roda na sua máquina, do jeito clássico. Continua funcionando, se você preferir.</span></div>
+      </div>
+      <p class="obs revela"><b>Nos dois caminhos:</b> precisa da assinatura paga do Claude, que não está inclusa no curso.</p>
     </div>
     <div class="cel-area revela">
       <svg class="nuvenzinha" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 36h32a11 11 0 0 0 1.5-21.9A15 15 0 0 0 22 11 12.5 12.5 0 0 0 17 36z"/></svg>
