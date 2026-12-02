@@ -14,7 +14,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Special+Elite&display=swap">
 <style>
 :root{--noite:#05060A;--azul:#0B0F1E;--sangue:#E5383B;--brasa:#FF5A4E;--lua:#EDE7DA;--ambar:#F2B84B;--nevoa:#9693A6;--linha:#1C1B24;--papel:#E9E0CC;--tinta:#1A1410}
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ a{color:inherit}
 img,svg{display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
-.serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600}
+.serif{font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:600;letter-spacing:-.01em}
 .tipo{font-family:'Special Elite','Courier New',monospace}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border-radius:3px;background:var(--sangue);color:#140405;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .2s}
 .btn svg{width:18px;height:18px;transition:transform .2s}
@@ -130,7 +130,7 @@ header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .hero h1 .ia{color:var(--sangue);font-size:.6em;letter-spacing:.16em;margin-top:.08em}
 .hero h1 .falha{animation:falha 8s infinite}
 @keyframes falha{0%,90%,94%,100%{opacity:1}91%,93%{opacity:.2}92%{opacity:.85}}
-.hero .sub{margin:16px 0 0;font-size:clamp(26px,3vw,38px)}
+.hero .sub{margin:16px 0 0;font-size:clamp(21px,2.3vw,30px);color:#E9E3D6}
 .hero .lead{max-width:520px;margin:14px 0 0;color:#CFCADA;font-size:18px;text-shadow:0 2px 20px #000}
 .hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .ver-abertura{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:0;min-height:44px;background:none;border:0;color:#BDB8CA;font:inherit;font-size:14.5px;cursor:pointer;text-decoration:underline;text-decoration-color:#4a4558;text-underline-offset:4px}
@@ -214,7 +214,7 @@ header .btn{min-height:44px;padding:10px 18px;font-size:15px}
 .secao{padding:120px 0}
 .rotulo{font-family:'Special Elite',monospace;color:var(--sangue);letter-spacing:.16em;font-size:14px;margin:0 0 14px}
 h2{margin:0;font-size:clamp(50px,7.2vw,104px)}
-h2 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;color:var(--sangue)}
+h2 em{font-style:normal;color:var(--sangue)}
 .video{overflow:hidden}
 .video .wrap{max-width:1100px;text-align:center}
 .tv{position:relative;margin:44px auto 0;padding:clamp(10px,2vw,26px);border-radius:clamp(14px,2.4vw,30px);background:linear-gradient(160deg,#25222b,#121116 60%,#0b0a0e);box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px #2a2730}
@@ -269,7 +269,7 @@ h2 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight
 .rotulo-estilo{position:absolute;z-index:4;left:max(24px,calc(50% - 576px));bottom:clamp(28px,7vh,70px);max-width:440px;pointer-events:none}
 .rotulo-estilo .etapa{position:absolute;left:0;bottom:0;width:min(440px,86vw);opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
 .rotulo-estilo .etapa.on{opacity:1;transform:none}
-.rotulo-estilo b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(70px,9vw,128px);line-height:.95;text-shadow:0 6px 40px rgba(0,0,0,.8)}
+.rotulo-estilo b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;font-size:clamp(70px,9vw,128px);line-height:.95;text-shadow:0 6px 40px rgba(0,0,0,.8)}
 .rotulo-estilo .etapa:nth-child(2) b{color:var(--ambar)}
 .rotulo-estilo .etapa:nth-child(3) b{color:var(--sangue)}
 .rotulo-estilo span{display:block;margin-top:10px;font-size:17px;color:#E2DCCD;text-shadow:0 2px 14px #000}
@@ -291,7 +291,7 @@ h2 em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight
 .fila:hover .trilho{animation-play-state:paused}
 @keyframes rola{to{transform:translateX(-50%)}}
 .etq{position:absolute;z-index:2;left:8%;top:8px;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lua);background:rgba(5,6,10,.78);padding:3px 8px}
-.lendas{margin-top:46px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:clamp(20px,2.4vw,28px);line-height:1.6;color:#B9B4C6}
+.lendas{margin-top:46px;font-size:clamp(17px,1.9vw,22px);font-weight:500;line-height:1.6;color:#B9B4C6}
 .lendas i{font-style:normal;color:var(--sangue);margin:0 .2em}
 .lendas strong{font-family:Anton,Impact,sans-serif;font-style:normal;font-weight:400;color:var(--lua);letter-spacing:.04em}
 
