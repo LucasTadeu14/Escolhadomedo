@@ -180,9 +180,9 @@ for k, nome, dirc, dur in FIL:
 LENDAS = ['Curupira', 'Saci', 'Mula sem cabeça', 'Boitatá', 'Iara', 'Matinta Pereira', 'Pisadeira', 'Corpo-seco', 'Caipora', 'Mapinguari', 'Cabeça de Cuia', 'Boto', 'Comadre Fulozinha', 'Papa-figo', 'Lobisomem', 'Cobra Grande', 'Loira do banheiro', 'Homem do saco', 'Alma penada', 'Porca dos sete leitões']
 
 FAQ = [
- ('Preciso pagar alguma assinatura?', f'Sim. Você precisa de uma assinatura paga do Claude, a IA que produz os vídeos. Ela não está inclusa nos {PRECO} e é contratada à parte, direto no site do Claude. Os programas que ela usa para animar, narrar e montar o vídeo são gratuitos.'),
+ ('Preciso pagar alguma assinatura?', f'Sim. Você precisa de uma assinatura paga de uma IA, que é quem produz os vídeos. Ela não está inclusa nos {PRECO} e é contratada à parte, direto no site da IA que você escolher. O método funciona com as principais IAs do mercado. Os programas que ela usa para animar, narrar e montar o vídeo são gratuitos.'),
  ('Preciso saber programar ou desenhar?', 'Não. A IA escreve e roda tudo. Você monta o estúdio uma vez seguindo o passo a passo e depois conversa com ela em português.'),
- ('Preciso de um computador bom?', 'Não. Dá pra fazer no computador ou direto na nuvem do Claude, sem computador nenhum, até pelo celular.'),
+ ('Preciso de um computador bom?', 'Não. Dá pra fazer no computador ou direto na nuvem da IA, sem computador nenhum, até pelo celular.'),
  ('Como recebo o acesso?', 'A compra é feita pela Hotmart. Assim que o pagamento é aprovado, o acesso chega no seu e-mail.'),
 ]
 faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{p}<span aria-hidden="true"></span></summary><p>{r}</p></details>' for i, (p, r) in enumerate(FAQ))
