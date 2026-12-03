@@ -411,6 +411,10 @@ footer button{background:none;border:0;color:var(--nevoa);font:inherit;text-deco
   .revela{opacity:1;transform:none}
 }
 </style>
+<script>/* guarda de onde a pessoa veio (ig, tt...) pra marcar a venda na Hotmart */
+(function(){try{var q=new URLSearchParams(location.search),o=q.get('sck')||q.get('utm_source');
+if(!o){var r=document.referrer||'';o=/tiktok/i.test(r)?'tt':/instagram/i.test(r)?'ig':/facebook|fb\./i.test(r)?'fb':/youtube|youtu\.be/i.test(r)?'yt':'';}
+if(o)sessionStorage.setItem('origem',o.replace(/[^a-z0-9_-]/gi,'').slice(0,20));}catch(e){}})();</script>
 </head>
 <body class="travado">
 <div class="grao" aria-hidden="true"></div>

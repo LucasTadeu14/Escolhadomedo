@@ -5,6 +5,18 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#05060A;color:#EDE7DA;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#E5383B}</style>
 </head><body>
-<p>Abrindo o pagamento seguro na Hotmart…<br><a id="ir" href="https://hotmart.com/pt-br/marketplace/produtos/terror-com-ia-do-zero-ao-primeiro-video/L108363107A">Clique aqui se não abrir</a></p>
-<script>setTimeout(function(){ location.replace(document.getElementById('ir').href); },700);</script>
+<p>Abrindo o pagamento seguro na Hotmart…<br><a id="ir" href="https://pay.hotmart.com/L108363107A?off=gxt3fcfx">Clique aqui se não abrir</a></p>
+<script>
+/* vai direto pro checkout da Hotmart; o sck marca de onde veio (rede + botão) e aparece em "Origem de vendas" */
+(function(){
+  var a=document.getElementById('ir'), url=a.href;
+  try{
+    var o=sessionStorage.getItem('origem')||'direto';
+    var b=(new URLSearchParams(location.search).get('utm_content')||'site').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+    url+='&sck='+encodeURIComponent(o+'-'+b);
+  }catch(e){}
+  a.href=url;
+  setTimeout(function(){ location.replace(url); },500);
+})();
+</script>
 </body></html>
