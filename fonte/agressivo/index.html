@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terror com IA · Escolha do Medo</title>
+<meta name="description" content="Eu fiz +20 milhões de views e +80 mil seguidores em 1 mês com vídeos de terror feitos por IA. Agora eu te entrego o estúdio inteiro.">
+<meta property="og:title" content="Terror com IA: do zero ao primeiro vídeo">
+<meta property="og:description" content="+20 milhões de views e +80 mil seguidores em 1 mês com vídeos de terror feitos por IA.">
+<meta property="og:image" content="capa.jpg">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="perfil-160.jpg">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--preto:#050507;--sangue:#E5383B;--brasa:#FF4D4F;--lua:#F1EBDD;--amarelo:#FFD23F;--cinza:#9A96A8;--linha:#1d1b24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--preto);color:var(--lua);font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img{display:block;max-width:100%}
+.w{max-width:880px;margin:0 auto;padding:0 22px}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+.mark{background:var(--amarelo);color:#111;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.verm{color:var(--sangue)}
+s{text-decoration-color:var(--sangue);text-decoration-thickness:3px}
+
+/* barra do topo */
+.barra{position:sticky;top:0;z-index:50;background:var(--sangue);color:#120203;text-align:center;font-weight:800;font-size:14px;letter-spacing:.02em;padding:9px 12px}
+.barra b{background:#120203;color:var(--amarelo);padding:2px 7px;border-radius:3px;margin:0 4px}
+
+/* botão */
+.cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:560px;margin:0 auto;min-height:68px;padding:14px 18px 14px 24px;border-radius:10px;background:linear-gradient(180deg,#22c55e,#16a34a);color:#fff;text-decoration:none;text-align:left;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px rgba(34,197,94,.28);transition:background .15s,transform .15s,box-shadow .15s}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:brilho 5.5s ease-in-out infinite}
+@keyframes brilho{0%,78%{left:-40%}100%{left:130%}}
+.cta:hover{background:linear-gradient(180deg,#2bd468,#18b052);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(34,197,94,.4)}
+.cta .txt{display:flex;flex-direction:column;gap:3px}
+.cta big{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(21px,4vw,27px);letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.cta small{font-size:13px;font-weight:600;color:rgba(255,255,255,.82)}
+.cta .seta{flex:0 0 46px;height:46px;border-radius:8px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.cta .seta svg{width:22px;height:22px}
+.cta:hover .seta{transform:translateX(4px)}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:22px;font-size:13px;color:var(--cinza)}
+.selos span::before{content:"✓ ";color:#22c55e;font-weight:800}
+
+/* hero */
+.hero{padding:34px 0 50px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#2a0b0e,var(--preto) 70%)}
+.pre{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--amarelo);border:1px solid #4b3b10;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+h1{margin:0;font-size:clamp(44px,8.6vw,84px)}
+.hero .sub{margin:20px auto 0;max-width:680px;font-size:clamp(18px,2.4vw,21px);color:#D9D3E3}
+.hero .sub b{color:#fff}
+.tela{margin:28px auto 26px;max-width:760px;border:3px solid var(--sangue);border-radius:14px;overflow:hidden;box-shadow:0 0 60px rgba(229,56,59,.35);background:#000;position:relative}
+.tela video{width:100%;aspect-ratio:16/9;display:block}
+.tela .tag{position:absolute;left:12px;top:12px;background:var(--sangue);color:#120203;font-weight:800;font-size:12px;letter-spacing:.1em;padding:5px 9px;border-radius:4px;pointer-events:none}
+.provas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:26px auto 0}
+.provas div{border:1px solid var(--linha);background:#0c0b10;border-radius:10px;padding:14px 6px}
+.provas b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,5vw,42px);color:var(--amarelo);line-height:1}
+.provas span{font-size:12.5px;color:var(--cinza)}
+
+/* blocos de texto */
+.bloco{padding:70px 0;border-top:1px solid var(--linha)}
+.bloco h2{margin:0 0 22px;font-size:clamp(36px,6vw,60px)}
+.bloco p{margin:0 0 18px;font-size:clamp(18px,2.1vw,20px);color:#D9D3E3}
+.bloco p b{color:#fff}
+.bloco.escuro{background:#0a0a0e}
+.lista{list-style:none;margin:20px 0 26px;padding:0}
+.lista li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:18px}
+.lista li::before{content:"✕";color:var(--sangue);font-weight:900;flex:0 0 auto}
+.lista.sim li::before{content:"✓";color:#22c55e}
+
+/* duas escolhas */
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 34px}
+.duas div{border-radius:14px;padding:22px 20px}
+.duas .a{background:#121117;border:1px solid #26232f;color:var(--cinza)}
+.duas .b{background:linear-gradient(180deg,#132a1b,#0b1a11);border:2px solid #22c55e}
+.duas h3{margin:0 0 10px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+.duas .b h3{color:#4ade80}
+.duas p{font-size:16px!important;margin:0!important}
+
+/* kit */
+.mural{display:flex;flex-direction:column;gap:8px;margin:28px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.fila{height:96px;overflow:hidden}
+.trilho{display:flex;width:max-content;height:100%;animation:rola var(--d) linear infinite;animation-direction:var(--r,normal)}
+.trilho img{height:100%;width:auto;max-width:none}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* o que leva */
+.pilha{border:2px dashed #3a3546;border-radius:16px;padding:8px 22px;margin:26px 0}
+.pilha li{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.pilha li span{color:#fff}
+.pilha li em{font-style:normal;font-size:13px;color:var(--amarelo);white-space:nowrap;font-weight:700}
+
+/* preço */
+.preco{text-align:center;padding:70px 0;border-top:1px solid var(--linha);background:radial-gradient(ellipse at 50% 100%,#2a0b0e,var(--preto) 70%)}
+.preco .de{font-size:22px;color:var(--cinza)}
+.preco .por{font-family:Anton,Impact,sans-serif;font-size:clamp(84px,16vw,150px);line-height:1;color:#fff;margin:6px 0}
+.preco .por small{font-size:.4em;vertical-align:.9em;margin-right:6px}
+.preco .eco{display:inline-block;background:var(--amarelo);color:#111;font-weight:900;font-size:15px;padding:6px 12px;border-radius:6px;transform:rotate(-2deg);margin-bottom:26px}
+.aviso{max-width:560px;margin:22px auto 0;border:1px dashed var(--amarelo);border-radius:10px;padding:12px 14px;font-size:14.5px;color:#E7E0CF;text-align:left}
+.aviso b{color:var(--amarelo)}
+
+/* garantia */
+.garantia{display:flex;gap:22px;align-items:center;border:2px solid #22c55e;border-radius:16px;padding:22px;background:#0b1a11;margin-top:10px}
+.garantia .sel{flex:0 0 110px;width:110px;height:110px;align-self:center;border-radius:50%;border:4px double #4ade80;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;color:#4ade80;line-height:1;text-align:center}
+.garantia .sel b{font-weight:400;font-size:46px}
+.garantia .sel span{font-size:13px;letter-spacing:.08em}
+.garantia p{margin:0!important}
+
+/* faq */
+details{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--sangue);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details p{font-size:17px!important;color:var(--cinza)!important}
+
+/* barra fixa de compra */
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(5,5,7,.96);border-top:1px solid #2a2733;backdrop-filter:blur(8px);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;transform:translateY(110%);transition:transform .35s}
+.fixa.on{transform:none}
+.fixa .p{line-height:1.1}
+.fixa .p s{font-size:13px;color:var(--cinza)}
+.fixa .p b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px}
+.fixa a{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#22c55e,#16a34a);color:#fff;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.04em;text-transform:uppercase;padding:12px 18px 12px 22px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.fixa a svg{width:18px;height:18px}
+footer{text-align:center;color:#5f5b6c;font-size:13px;padding:30px 20px}
+@media (max-width:640px){
+  .duas{grid-template-columns:1fr}
+  .garantia{flex-direction:column;text-align:center}
+  .fila{height:76px}
+  .pilha li{display:block}
+  .pilha li::before{margin-right:10px}
+  .pilha li em{display:block;margin:4px 0 0 26px}
+}
+@media (prefers-reduced-motion:reduce){.cta::after,.trilho{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="barra">PREÇO DE LANÇAMENTO <b>de R$ 100 por R$ 57,89</b> · ele não vai ficar assim</div>
+
+<header class="hero">
+  <div class="w">
+    <span class="pre">PARA QUEM QUER CRIAR, NÃO SÓ ASSISTIR</span>
+    <h1 class="anton">Você assiste terror de graça.<br><span class="verm">Eu fiz 20 milhões de views com ele.</span></h1>
+    <p class="sub">Em <b>1 mês</b>, sem aparecer, sem desenhar e sem programar, eu levei o <b>@escolhadomedo</b> a <span class="mark">+80 mil seguidores</span> com vídeos de terror feitos por IA. <b>Agora eu te entrego o estúdio inteiro.</b></p>
+    <div class="tela"><span class="tag">▶ APERTA O PLAY</span><video src="video-venda.mp4" poster="video-capa.jpg" controls playsinline preload="metadata"></video></div>
+    <a class="cta" href="comprar.html?utm_content=v2-botao1"><span class="txt"><big>Quero meu estúdio agora</big><small>de R$ 100 por R$ 57,89 · acesso imediato</small></span><span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="selos"><span>7 dias de garantia</span><span>Pagamento seguro Hotmart</span><span>Funciona pelo celular</span></div>
+    <div class="provas">
+      <div><b>+20 MI</b><span>visualizações</span></div>
+      <div><b>+80 MIL</b><span>seguidores</span></div>
+      <div><b>1 MÊS</b><span>do zero até aqui</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="bloco escuro">
+  <div class="w">
+    <h2 class="anton">Vou ser <span class="verm">bem direto</span> com você.</h2>
+    <p>Neste exato momento tem gente contando a <b>Pisadeira</b>, a <b>Matinta Pereira</b> e a <b>Loira do banheiro</b> pra milhões de pessoas. <b>Eu sou uma delas.</b> Sem aparecer. Começando do zero, igual você.</p>
+    <p>A diferença entre você e elas não é talento. <span class="mark">É que elas começaram.</span></p>
+    <p>E toda vez que você rola o feed e assiste mais um vídeo de terror, você está fazendo exatamente o que elas querem: <b>sendo a audiência de alguém.</b></p>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="w">
+    <h2 class="anton">Se você já tentou, sabe como é:</h2>
+    <ul class="lista">
+      <li>Passou horas editando um vídeo que ninguém viu</li>
+      <li>Travou porque não sabe desenhar nem animar</li>
+      <li>Viu ferramenta de IA gerando imagem feia e sem padrão</li>
+      <li>Desistiu no terceiro vídeo porque dava trabalho demais</li>
+    </ul>
+    <p><b>Não é falta de capacidade.</b> É que ninguém te deu o método e as peças prontas. Até agora.</p>
+    <a class="cta" href="comprar.html?utm_content=v2-botao2"><span class="txt"><big>Quero parar de travar</big><small>de R$ 100 por R$ 57,89</small></span><span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<section class="bloco escuro">
+  <div class="w">
+    <h2 class="anton">O que você leva <span class="verm">hoje</span></h2>
+    <div class="mural" aria-label="Peças do kit">
+      <div class="fila" style="--d:55s"><div class="trilho"><img src="kit-a.webp" alt=""><img src="kit-a.webp" alt=""></div></div>
+      <div class="fila" style="--d:40s;--r:reverse"><div class="trilho"><img src="kit-b.webp" alt=""><img src="kit-b.webp" alt=""></div></div>
+      <div class="fila" style="--d:52s"><div class="trilho"><img src="kit-c.webp" alt=""><img src="kit-c.webp" alt=""></div></div>
+      <div class="fila" style="--d:58s;--r:reverse"><div class="trilho"><img src="kit-e.webp" alt=""><img src="kit-e.webp" alt=""></div></div>
+    </div>
+    <ul class="lista sim pilha">
+      <li><span><b>Kit com +500 peças 2.5D</b>: criaturas, cenários, personagens e objetos</span><em>o mesmo que eu uso</em></li>
+      <li><span><b>+20 lendas brasileiras prontas</b>: Curupira, Saci, Mula sem cabeça, Pisadeira…</span><em>prontas pra animar</em></li>
+      <li><span><b>O estúdio configurado</b> pra IA fazer roteiro, cenas, voz e som</span><em>passo a passo</em></li>
+      <li><span><b>A fórmula de roteiro</b> que prende nos primeiros 3 segundos</span><em>a que eu uso</em></li>
+      <li><span><b>2D, 2.5D e 3D</b> no mesmo estúdio</span><em>você escolhe</em></li>
+      <li><span><b>Pelo celular</b>, na nuvem, sem computador</span><em>NOVO</em></li>
+    </ul>
+    <a class="cta" href="comprar.html?utm_content=v2-botao3"><span class="txt"><big>Quero tudo isso</big><small>de R$ 100 por R$ 57,89</small></span><span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="w">
+    <h2 class="anton">Agora você tem <span class="verm">duas escolhas.</span></h2>
+    <p>Todo vídeo do Escolha do Medo termina com uma escolha. Essa é a sua:</p>
+    <div class="duas">
+      <div class="a"><h3>Fechar a página</h3><p>E daqui a 30 dias continuar no mesmo lugar: assistindo o vídeo dos outros, com zero vídeos postados.</p></div>
+      <div class="b"><h3>Entrar hoje</h3><p>E daqui a 30 dias ter um mês inteiro de vídeos postados, com o mesmo estúdio que me levou a 20 milhões de views.</p></div>
+    </div>
+    <p><b>Não fazer nada também é uma escolha.</b> Só que ela não te leva a lugar nenhum.</p>
+  </div>
+</section>
+
+<section class="preco" id="preco">
+  <div class="w">
+    <span class="eco">PREÇO DE LANÇAMENTO</span>
+    <div class="de">de <s>R$ 100</s> por apenas</div>
+    <div class="por"><small>R$</small>57,89</div>
+    <p style="color:#D9D3E3;margin:0 0 26px">Pagamento único. Menos do que muita gente gasta num fim de semana.</p>
+    <a class="cta" href="comprar.html?utm_content=v2-botao4"><span class="txt"><big>Garantir minha vaga agora</big><small>acesso imediato no seu e-mail</small></span><span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="selos"><span>Compra 100% segura</span><span>Acesso imediato</span><span>7 dias de garantia</span></div>
+  </div>
+</section>
+
+<section class="bloco escuro">
+  <div class="w">
+    <div class="garantia">
+      <div class="sel"><b>7</b><span>DIAS</span></div>
+      <div><h2 class="anton" style="font-size:34px;margin:0 0 10px">O risco é todo meu.</h2>
+      <p>Entra, assiste, monta seu estúdio. Se em 7 dias você achar que não valeu, pede o reembolso pela Hotmart e recebe <b>cada centavo de volta</b>. Sem pergunta, sem enrolação.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="w">
+    <h2 class="anton">Ainda tá pensando?</h2>
+    <details open><summary>"Eu não sei desenhar nem programar."</summary><p>Você não vai desenhar nem programar nada. As peças estão prontas e a IA escreve e roda o resto. Você conversa com ela em português.</p></details>
+    <details><summary>"Não tenho computador bom."</summary><p>Não precisa. O caminho novo roda na nuvem: dá pra fazer tudo pelo celular.</p></details>
+    <details><summary>"E se não funcionar pra mim?"</summary><p>Você tem 7 dias de garantia. Se não gostar, recebe o dinheiro de volta. O único jeito de perder é não testar.</p></details>
+    <details><summary>"Vou ficar rico rápido?"</summary><p>Não. E quem te prometer isso está mentindo. Isso é pra quem topa postar toda semana e construir um canal. A IA tira o trabalho pesado; a constância é sua.</p></details>
+    <details><summary>"Tem algum custo escondido?"</summary><p>Nenhum escondido: o único custo além do curso é a assinatura de uma IA, que você contrata direto com ela.</p></details>
+    <div style="margin-top:34px"><a class="cta" href="comprar.html?utm_content=v2-botao5"><span class="txt"><big>Chega de pensar. Quero entrar</big><small>de R$ 100 por R$ 57,89</small></span><span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</section>
+
+<footer>Escolha do Medo · <a href="https://www.instagram.com/escolhadomedo" target="_blank" rel="noopener" style="color:inherit">Instagram</a> · <a href="https://www.tiktok.com/@escolhadomedo" target="_blank" rel="noopener" style="color:inherit">TikTok</a> · <a href="https://www.youtube.com/@EscolhaDoMedo" target="_blank" rel="noopener" style="color:inherit">YouTube</a><br>Resultados do criador não são promessa de resultado. Pagamento seguro pela Hotmart.</footer>
+
+<div class="fixa" id="fixa"><div class="p"><s>R$ 100</s><b>R$ 57,89</b></div><a href="comprar.html?utm_content=v2-barra">Quero entrar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+<script>
+var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');
+addEventListener('scroll',function(){ var r=preco.getBoundingClientRect(); var naPreco=r.top<innerHeight&&r.bottom>0; fixa.classList.toggle('on',scrollY>500&&!naPreco); },{passive:true});
+</script>
+</body>
+</html>
