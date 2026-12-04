@@ -252,5 +252,9 @@ footer{text-align:center;color:#5f5b6c;font-size:13px;padding:30px 20px}
 var fixa=document.getElementById('fixa'),preco=document.getElementById('preco');
 addEventListener('scroll',function(){ var r=preco.getBoundingClientRect(); var naPreco=r.top<innerHeight&&r.bottom>0; fixa.classList.toggle('on',scrollY>500&&!naPreco); },{passive:true});
 </script>
+<script>/* guarda de onde a pessoa veio (ig, tt...) pra marcar a venda na Hotmart */
+(function(){try{var q=new URLSearchParams(location.search),o=q.get('sck')||q.get('utm_source');
+if(!o){var r=document.referrer||'';o=/tiktok/i.test(r)?'tt':/instagram/i.test(r)?'ig':/facebook|fb\./i.test(r)?'fb':/youtube|youtu\.be/i.test(r)?'yt':'';}
+if(o)sessionStorage.setItem('origem',o.replace(/[^a-z0-9_-]/gi,'').slice(0,20));}catch(e){}})();</script>
 </body>
 </html>
